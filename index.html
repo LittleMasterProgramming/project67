@@ -1,0 +1,2692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bangladesh Oral History Archive</title>
+    <meta name="description" content="Preserving lived memories, regional dialects, and historic eyewitness testimonies across Bangladesh through interactive cartography, audio analysis, and AI entity transcription." />
+    <meta property="og:title" content="Bangladesh Oral History Archive" />
+    <meta property="og:description" content="Preserving lived memories, regional dialects, and historic eyewitness testimonies across Bangladesh through interactive cartography, audio analysis, and AI entity transcription." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS v4 (in-browser build) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Leaflet Map styling for archival museum aesthetic */
+.leaflet-container {
+  font-family: inherit;
+  background-color: #EFE9DE;
+  outline: none;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FAF7F2;
+  color: #1C1917;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.15), 0 8px 10px -6px rgba(28, 25, 23, 0.1);
+  border: 1px solid rgba(214, 206, 190, 0.8);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+  line-height: 1.45;
+}
+
+.leaflet-popup-tip {
+  background: #FAF7F2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(235, 230, 223, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 169, 154, 0.6);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 52, 18, 0.6);
+}
+
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.5",
+    "react/jsx-runtime": "https://esm.sh/react@19.2.5/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.5/client?external=react",
+    "lucide-react": "https://esm.sh/lucide-react@0.546.0?external=react",
+    "leaflet": "https://esm.sh/leaflet@1.9.4"
+  }
+}
+    </script>
+  </head>
+  <body class="bg-[#FAF7F2] text-[#1E1C1A] antialiased selection:bg-[#9A3412] selection:text-white">
+    <div id="root"></div>
+    <script type="module">
+// src/main.tsx
+import { createRoot } from "react-dom/client";
+
+// src/App.tsx
+import { useState as useState7 } from "react";
+
+// src/data/sampleStories.ts
+var SAMPLE_STORIES = [
+  {
+    id: "bha-1971-ctg-01",
+    accessionNumber: "BHA.1971.CTG.0042",
+    title: "Operation Jackpot & The Midnight Karnaphuli Divers",
+    bengaliTitle: "\u0985\u09AA\u09BE\u09B0\u09C7\u09B6\u09A8 \u099C\u09CD\u09AF\u09BE\u0995\u09AA\u099F \u0993 \u0995\u09B0\u09CD\u09A3\u09AB\u09C1\u09B2\u09C0\u09B0 \u0997\u09C1\u09AA\u09CD\u09A4 \u09A1\u09C1\u09AC\u09C1\u09B0\u09BF\u09A6\u09B2",
+    speakerName: "Master Serajul Islam",
+    speakerAge: 86,
+    speakerBirthYear: 1938,
+    speakerRole: "Veteran Freedom Fighter & Retired Port Pilot",
+    district: "Chattogram",
+    districtId: "chattogram",
+    coordinates: [22.3569, 91.7832],
+    locationDetail: "Patenga & Sadarghat Jetty, Karnaphuli Estuary",
+    dialect: "Chatgaya (\u099A\u09BE\u0981\u099F\u0997\u09BE\u0981\u0987\u09AF\u09BC\u09BE)",
+    dialectCode: "ctg",
+    era: "1971 Liberation War",
+    historicalPeriod: "Liberation War (1971)",
+    recordingYear: 2022,
+    duration: "31:08",
+    durationSeconds: 1868,
+    summary: "A first-person recollection of the historic August 1971 naval commando operation in Chattogram port. The narrator describes navigating pitch-black tidal currents of the Karnaphuli river with limpet mines strapped to their chests, guided only by sampan boatmen.",
+    bengaliExcerpt: "\u0986\u0987\u09B2\u09CD\u09B2\u09BE \u09B0\u09BE\u0987\u09A4\u09C7 \u0995\u09B0\u09CD\u09A3\u09AB\u09C1\u09B2\u09C0\u09B0 \u099C\u09CB\u09AF\u09BC\u09BE\u09B0 \u09AF\u0996\u09A8 \u098F\u0995\u09CD\u0995\u09C7\u09B0\u09C7 \u099F\u09BE\u09A8 \u09A7\u09B0\u09BF\u09B2\u09CB, \u09AC\u09C1\u0995\u09CB \u09B2\u0997\u09C7 \u09B2\u09BF\u09AE\u09CD\u09AA\u09C7\u099F \u09AE\u09BE\u0987\u09A8 \u09AC\u09BE\u0981\u09A7\u09BF \u0986\u09AE\u09B0\u09BE \u09A4\u09BF\u09A8 \u09A8\u09AE\u09CD\u09AC\u09BE\u09B0 \u099C\u09C7\u099F\u09BF\u09B0 \u09A8\u09BF\u099A\u09C7 \u09A1\u09C1\u0987\u0995\u09CD\u0995\u09BE \u0997\u09C7\u09B2\u09BE\u09AE\u0964 \u09AA\u09BE\u09A8\u09BF\u09B0 \u09A4\u09B2\u09C7 \u098F\u0995 \u09B9\u09BE\u09A4 \u09A6\u09C1\u09B0\u09C7\u0993 \u0995\u09BF\u099B\u09C1 \u09A6\u09C7\u09B9\u09BE \u09AF\u09BE\u0987\u09A4\u09CB \u09A8\u09CB...",
+    englishExcerpt: "When the Karnaphuli tidal surge reached its fierce peak at midnight, we submerged with limpet mines strapped to our chests right beneath jetty number three. Underwater, you could not see an inch ahead...",
+    fullTranscriptEn: "When the Karnaphuli tidal surge reached its fierce peak at midnight, we submerged with limpet mines strapped to our chests right beneath jetty number three. Underwater, you could not see an inch ahead. The tide was dragging us toward the open Bay of Bengal, but our local sampan boatmen had calculated the exact counter-eddy near the naval anchorage. We clamped the magnetic fuses onto the hulls of the ammunition freighters MV Al-Abbas and MV Hormuz. When the clocks hit 01:45 AM, the thunder of the explosions shook the entire coastline of Patenga. The harbor illuminated as bright as midday.",
+    fullTranscriptBn: "\u0986\u0987\u09B2\u09CD\u09B2\u09BE \u09B0\u09BE\u0987\u09A4\u09C7 \u0995\u09B0\u09CD\u09A3\u09AB\u09C1\u09B2\u09C0\u09B0 \u099C\u09CB\u09AF\u09BC\u09BE\u09B0 \u09AF\u0996\u09A8 \u098F\u0995\u09CD\u0995\u09C7\u09B0\u09C7 \u099F\u09BE\u09A8 \u09A7\u09B0\u09BF\u09B2\u09CB, \u09AC\u09C1\u0995\u09CB \u09B2\u0997\u09C7 \u09B2\u09BF\u09AE\u09CD\u09AA\u09C7\u099F \u09AE\u09BE\u0987\u09A8 \u09AC\u09BE\u0981\u09A7\u09BF \u0986\u09AE\u09B0\u09BE \u09A4\u09BF\u09A8 \u09A8\u09AE\u09CD\u09AC\u09BE\u09B0 \u099C\u09C7\u099F\u09BF\u09B0 \u09A8\u09BF\u099A\u09C7 \u09A1\u09C1\u0987\u0995\u09CD\u0995\u09BE \u0997\u09C7\u09B2\u09BE\u09AE\u0964 \u09AA\u09BE\u09A8\u09BF\u09B0 \u09A4\u09B2\u09C7 \u098F\u0995 \u09B9\u09BE\u09A4 \u09A6\u09C1\u09B0\u09C7\u0993 \u0995\u09BF\u099B\u09C1 \u09A6\u09C7\u09B9\u09BE \u09AF\u09BE\u0987\u09A4\u09CB \u09A8\u09CB\u0964 \u09A4\u09C1\u09AB\u09BE\u09A8\u09C7\u09B0 \u09AE\u09A4 \u0995\u09BE\u09B0\u09C7\u09A8\u09CD\u099F \u0986\u09AE\u09BE\u0997\u09CB\u09B0\u09C7 \u09AC\u0999\u09CD\u0997\u09CB\u09AA\u09B8\u09BE\u0997\u09B0\u09C7\u09B0 \u09A6\u09BF\u0995\u09C7 \u099F\u09BE\u0987\u09A8\u09CD\u09A8\u09BE \u09A8\u09BF\u099A\u09CD\u099B\u09BF\u09B2, \u0995\u09BF\u09A8\u09CD\u09A4\u09C1 \u0986\u09AE\u09BE\u0997\u09CB \u09A6\u09C7\u09B6\u09BF \u09B8\u09BE\u09AE\u09CD\u09AA\u09BE\u09A8\u09C7\u09B0 \u09AE\u09BE\u099D\u09BF\u09B0\u09BE \u099C\u09BE\u09A8\u09A4\u09CB \u0995\u09CB\u09A8 \u09AC\u09BE\u0981\u0995\u09C7 \u09AA\u09BE\u09B2\u09CD\u099F\u09BE \u0998\u09C2\u09B0\u09CD\u09A3\u09BF \u09A4\u09C8\u09B0\u09BF \u09B9\u09AF\u09BC\u0964 \u0986\u09AE\u09B0\u09BE \u0985\u09B8\u09CD\u09A4\u09CD\u09B0\u09AC\u09BE\u09B9\u09C0 \u099C\u09BE\u09B9\u09BE\u099C \u098F\u09AE\u09AD\u09BF \u0986\u09B2-\u0986\u09AC\u09CD\u09AC\u09BE\u09B8 \u0986\u09B0 \u09B9\u09B0\u09AE\u09C1\u099C\u09C7\u09B0 \u0997\u09BE\u09AF\u09BC\u09C7 \u09AE\u09CD\u09AF\u09BE\u0997\u09A8\u09C7\u099F\u09BF\u0995 \u09AB\u09BF\u0989\u099C \u09B2\u09BE\u0997\u09BE\u09AF\u09BC\u09BE \u09A6\u09BF\u09B2\u09BE\u09AE\u0964 \u09B0\u09BE\u09A4 \u09AA\u09CC\u09A8\u09C7 \u098F\u0995\u099F\u09BE\u09AF\u09BC \u09AC\u09BF\u09B8\u09CD\u09AB\u09CB\u09B0\u09A3\u09C7\u09B0 \u09B6\u09AC\u09CD\u09A6\u09C7 \u0997\u09CB\u099F\u09BE \u09AA\u09A4\u09C7\u0999\u09CD\u0997\u09BE \u0995\u09C7\u0981\u09AA\u09C7 \u0989\u09A0\u09B2\u09CB\u0964",
+    entities: [
+      { category: "Person", name: "Master Serajul Islam", context: "Naval Commando & Primary Narrator" },
+      { category: "Person", name: "Commodore A. W. Chowdhury", context: "Sector Naval Operations Commander" },
+      { category: "Location", name: "Karnaphuli River Estuary", context: "Coordinates 22.3569\xB0 N, 91.7832\xB0 E" },
+      { category: "Location", name: "Patenga Jetty No. 3", context: "Primary sabotage target" },
+      { category: "Event", name: "Operation Jackpot", context: "Coordinated naval strike August 15, 1971" },
+      { category: "Cultural Tradition", name: "Sampan Navigational Signals", context: "Indigenous maritime night whistle codes" }
+    ],
+    audioWaveformData: [24, 45, 68, 85, 92, 70, 48, 62, 78, 89, 95, 80, 52, 65, 88, 94, 60, 42, 55, 75, 90, 84, 71, 58, 67, 85, 91, 74, 49, 36],
+    provenance: "Recorded by the Maritime Oral History Project at Old Port Quarters, Chattogram.",
+    interviewer: "Farhana Kabir (Senior Researcher)",
+    tags: ["1971 Liberation War", "Naval Commandos", "Chattogram Port", "Chatgaya Dialect", "Maritime History"]
+  },
+  {
+    id: "bha-1952-dhk-02",
+    accessionNumber: "BHA.1952.DHK.0019",
+    title: "Shankhari Bazar Conch Carvers & The 1952 Bullet Echoes",
+    bengaliTitle: "\u09B6\u09BE\u0981\u0996\u09BE\u09B0\u09C0 \u09AC\u09BE\u099C\u09BE\u09B0\u09C7\u09B0 \u09B6\u0999\u09CD\u0996\u09B6\u09BF\u09B2\u09CD\u09AA\u09C0 \u0993 \u09AC\u09BE\u09AF\u09BC\u09BE\u09A8\u09CD\u09A8\u09B0 \u0997\u09C1\u09B2\u09BF\u09B0 \u09AA\u09CD\u09B0\u09A4\u09BF\u09A7\u09CD\u09AC\u09A8\u09BF",
+    speakerName: "Rabeya Khatun",
+    speakerAge: 89,
+    speakerBirthYear: 1935,
+    speakerRole: "Social Elder & Former Student Activist",
+    district: "Dhaka",
+    districtId: "dhaka",
+    coordinates: [23.7104, 90.4074],
+    locationDetail: "Shankhari Bazar & Dhaka Medical College Barracks, Old Dhaka",
+    dialect: "Puran Dhakaiya & Standard Bengali",
+    dialectCode: "dhk",
+    era: "1952 Language Movement & Partition Era",
+    historicalPeriod: "Language Movement (1952)",
+    recordingYear: 2023,
+    duration: "18:42",
+    durationSeconds: 1122,
+    summary: "An eyewitness testimony of the February 21, 1952 Language Movement protests as experienced by female students and artisan families in Old Dhaka. Recounts secret preparation of handwritten posters, conch shell artisan solidarity, and hearing the gunfire at the Medical College.",
+    bengaliExcerpt: "\u0986\u09AE\u09B0\u09BE \u09A4\u0996\u09A8 \u0995\u09BE\u09AE\u09B0\u09C1\u09A8\u09CD\u09A8\u09C7\u09B8\u09BE \u09B8\u09CD\u0995\u09C1\u09B2\u09C7\u09B0 \u099B\u09BE\u09A4\u09CD\u09B0\u09C0\u0964 \u098F\u0995\u09C1\u09B6\u09C7 \u09AB\u09C7\u09AC\u09CD\u09B0\u09C1\u09AF\u09BC\u09BE\u09B0\u09BF\u09B0 \u0986\u0997\u09C7\u09B0 \u09B0\u09BE\u09A4\u09C7 \u09B6\u09BE\u0981\u0996\u09BE\u09B0\u09C0 \u09AC\u09BE\u099C\u09BE\u09B0\u09C7\u09B0 \u099B\u09BE\u09A6\u09C7 \u09AC\u09B8\u09C7 \u0995\u09AF\u09BC\u09B2\u09BE \u0986\u09B0 \u0986\u09AC\u09C0\u09B0 \u0997\u09C1\u09B2\u09C7 \u09AA\u09CB\u09B8\u09CD\u099F\u09BE\u09B0 \u09B2\u09BF\u0996\u099B\u09BF\u09B2\u09BE\u09AE\u0964 \u09A6\u09C1\u09AA\u09C1\u09B0\u09C7 \u09AF\u0996\u09A8 \u09AE\u09C7\u09A1\u09BF\u0995\u09CD\u09AF\u09BE\u09B2 \u09AC\u09CD\u09AF\u09BE\u09B0\u09BE\u0995\u09C7\u09B0 \u09A6\u09BF\u0995 \u09A5\u09C7\u0995\u09C7 \u09A0\u09BE \u09A0\u09BE \u0997\u09C1\u09B2\u09BF\u09B0 \u0986\u0993\u09AF\u09BC\u09BE\u099C \u098F\u09B2\u09CB...",
+    englishExcerpt: "We were students at Kamrunnesa School. The night before 21st February, sitting on the rooftops of Shankhari Bazar, we hand-painted placards using charcoal and red gulal paste. At noon when the crack of bullets erupted from the Medical College barracks...",
+    fullTranscriptEn: "We were students at Kamrunnesa School. The night before 21st February, sitting on the rooftops of Shankhari Bazar, we hand-painted placards using charcoal and red gulal paste. At noon when the crack of bullets erupted from the Medical College barracks, the entire neighborhood ceased working. The master conch-shell carvers lowered their iron saws and blew their conch horns in unison across the alleyways as an alarm. Blood had been spilled on the asphalt of Dhaka, and that day Bengali identity was forged forever in our hearts.",
+    fullTranscriptBn: "\u0986\u09AE\u09B0\u09BE \u09A4\u0996\u09A8 \u0995\u09BE\u09AE\u09B0\u09C1\u09A8\u09CD\u09A8\u09C7\u09B8\u09BE \u09B8\u09CD\u0995\u09C1\u09B2\u09C7\u09B0 \u099B\u09BE\u09A4\u09CD\u09B0\u09C0\u0964 \u098F\u0995\u09C1\u09B6\u09C7 \u09AB\u09C7\u09AC\u09CD\u09B0\u09C1\u09AF\u09BC\u09BE\u09B0\u09BF\u09B0 \u0986\u0997\u09C7\u09B0 \u09B0\u09BE\u09A4\u09C7 \u09B6\u09BE\u0981\u0996\u09BE\u09B0\u09C0 \u09AC\u09BE\u099C\u09BE\u09B0\u09C7\u09B0 \u099B\u09BE\u09A6\u09C7 \u09AC\u09B8\u09C7 \u0995\u09AF\u09BC\u09B2\u09BE \u0986\u09B0 \u0986\u09AC\u09C0\u09B0 \u0997\u09C1\u09B2\u09C7 \u09AA\u09CB\u09B8\u09CD\u099F\u09BE\u09B0 \u09B2\u09BF\u0996\u099B\u09BF\u09B2\u09BE\u09AE\u0964 \u09A6\u09C1\u09AA\u09C1\u09B0\u09C7 \u09AF\u0996\u09A8 \u09AE\u09C7\u09A1\u09BF\u0995\u09CD\u09AF\u09BE\u09B2 \u09AC\u09CD\u09AF\u09BE\u09B0\u09BE\u0995\u09C7\u09B0 \u09A6\u09BF\u0995 \u09A5\u09C7\u0995\u09C7 \u09A0\u09BE \u09A0\u09BE \u0997\u09C1\u09B2\u09BF\u09B0 \u0986\u0993\u09AF\u09BC\u09BE\u099C \u098F\u09B2\u09CB, \u09B8\u09BE\u09B0\u09BE \u09AC\u09BE\u099C\u09BE\u09B0 \u09B8\u09CD\u09A4\u09AC\u09CD\u09A7 \u09B9\u09AF\u09BC\u09C7 \u0997\u09C7\u09B2\u09CB\u0964 \u09B6\u09BE\u0981\u0996\u09BE\u09B0 \u0995\u09BE\u09B0\u09BF\u0997\u09B0\u09B0\u09BE \u09A4\u09BE\u09A6\u09C7\u09B0 \u0995\u09B0\u09BE\u09A4 \u09A8\u09BE\u09AE\u09BF\u09AF\u09BC\u09C7 \u09B0\u09C7\u0996\u09C7 \u0997\u09B2\u09BF\u09B0 \u09AD\u09C7\u09A4\u09B0 \u098F\u0995\u09B8\u0999\u09CD\u0997\u09C7 \u09B6\u0999\u09CD\u0996 \u09AC\u09BE\u099C\u09BF\u09AF\u09BC\u09C7 \u09AA\u09CD\u09B0\u09A4\u09BF\u09AC\u09BE\u09A6 \u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09B2\u09CB\u0964 \u09A2\u09BE\u0995\u09BE \u09B6\u09B9\u09B0\u09C7\u09B0 \u09B0\u09BE\u099C\u09AA\u09A5 \u09B0\u0995\u09CD\u09A4\u09C7 \u09AD\u09BF\u099C\u09C7 \u0997\u09C7\u09B2\u09CB, \u0986\u09B0 \u0986\u09AE\u09BE\u09A6\u09C7\u09B0 \u09B9\u09C3\u09A6\u09AF\u09BC\u09C7 \u09AE\u09BE\u09A4\u09C3\u09AD\u09BE\u09B7\u09BE\u09B0 \u0985\u09AE\u09B0 \u09A6\u09BE\u09AC\u09BF \u099A\u09BF\u09B0\u0995\u09BE\u09B2\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF \u0996\u09CB\u09A6\u09BE\u0987 \u09B9\u09AF\u09BC\u09C7 \u0997\u09C7\u09B2\u09CB\u0964",
+    entities: [
+      { category: "Person", name: "Rabeya Khatun", context: "Witness & Student Poster Painter" },
+      { category: "Person", name: "Salam, Barkat, Rafiq", context: "Language Martyrs fallen on Feb 21" },
+      { category: "Location", name: "Old Dhaka (Puran Dhaka)", context: "Shankhari Bazar & Sadarghat" },
+      { category: "Location", name: "Dhaka Medical College Sheds", context: "Historic firing ground of Feb 21, 1952" },
+      { category: "Event", name: "Language Movement (\u09AD\u09BE\u09B7\u09BE \u0986\u09A8\u09CD\u09A6\u09CB\u09B2\u09A8)", context: "Ekushey February 1952" },
+      { category: "Artifact", name: "Handmade Conch Horns (\u09B6\u0999\u09CD\u0996)", context: "Used as community alert signals" }
+    ],
+    audioWaveformData: [18, 32, 54, 72, 85, 91, 76, 60, 52, 68, 82, 89, 74, 61, 70, 83, 88, 72, 59, 45, 58, 77, 85, 70, 52, 63, 75, 68, 44, 25],
+    provenance: "Recorded by the Center for Urban Heritage at Shankhari Bazar Ancestral Residence, Dhaka.",
+    interviewer: "Dr. Tanvir Mahmud (Anthropology Dept, DU)",
+    tags: ["Language Movement 1952", "Old Dhaka", "Shankhari Bazar", "Women in History", "Dhakaiya Culture"]
+  },
+  {
+    id: "bha-1968-syl-03",
+    accessionNumber: "BHA.1968.SYL.0031",
+    title: "The Surma River Tea Garden Strike & Sylheti Nagri Scrolls",
+    bengaliTitle: "\u09B8\u09C1\u09B0\u09AE\u09BE \u09AA\u09BE\u09A1\u09BC\u09C7\u09B0 \u099A\u09BE-\u09B6\u09CD\u09B0\u09AE\u09BF\u0995 \u0986\u09A8\u09CD\u09A6\u09CB\u09B2\u09A8 \u0993 \u09A8\u09BE\u0997\u09B0\u09C0 \u09AA\u09C1\u0981\u09A5\u09BF\u09B0 \u09B8\u09CD\u09AE\u09C3\u09A4\u09BF",
+    speakerName: "Dewan Mokhlesur Rahman",
+    speakerAge: 83,
+    speakerBirthYear: 1941,
+    speakerRole: "Agrarian Historian & Nagri Script Calligrapher",
+    district: "Sylhet",
+    districtId: "sylhet",
+    coordinates: [24.8949, 91.8687],
+    locationDetail: "Malnicherra Tea Estate & Surma Riverbank, Sylhet Sadar",
+    dialect: "Sylheti (\u09B8\u09BF\u09B2\u09C7\u099F\u09BF)",
+    dialectCode: "syl",
+    era: "1960s Mass Uprising & Folk Resistance",
+    historicalPeriod: "Mass Uprising (1969)",
+    recordingYear: 2021,
+    duration: "24:15",
+    durationSeconds: 1455,
+    summary: "A vivid recollection of the 1968-1969 general labor strikes in Malnicherra\u2014the oldest tea estate in the subcontinent. Describes how indigenous Sylheti Nagri manuscripts were safeguarded in waterproof brass cylinders beneath the Surma riverbed during political crackdowns.",
+    bengaliExcerpt: "\u0986\u09AE\u09B0\u09BE\u09B0 \u09B8\u09C1\u09B0\u09AE\u09BE\u09B0 \u09AA\u09BE\u09A8\u09BF \u09A4\u0996\u09A8 \u0995\u09BE\u09A8\u09BE\u09AF\u09BC \u0995\u09BE\u09A8\u09BE\u09AF\u09BC \u09AD\u09B0\u09A4\u09BF\u0964 \u09AE\u09BE\u09B2\u09A8\u09C0\u099B\u09A1\u09BC\u09BE\u09B0 \u099A\u09BE-\u09AC\u09BE\u0997\u09BE\u09A8\u09C7\u09B0 \u0995\u09BE\u09AE\u09B0\u09BE\u09B0\u09BE \u09B2\u09BE\u09B2 \u09A8\u09BF\u09B6\u09BE\u09A8 \u09B2\u0987\u09AF\u09BC\u09BE \u0995\u09C0\u09A8 \u09AC\u09CD\u09B0\u09BF\u099C\u09C7\u09B0 \u09AE\u09C1\u0996\u09C7 \u099C\u09A1\u09BC\u09CB \u09B9\u0987\u09B2\u09CB\u0964 \u09A8\u09BE\u0997\u09B0\u09C0 \u09B9\u09B0\u09AB\u09C7 \u09B2\u09C7\u0996\u09BE \u09AA\u09C1\u0981\u09A5\u09BF\u0997\u09C1\u09B2\u09BE \u0986\u09AE\u09B0\u09BE \u09A4\u09BE\u09AE\u09BE\u09B0 \u099A\u09CB\u0999\u09BE\u09AF\u09BC \u09AD\u0987\u09B0\u09BE \u09AE\u09BE\u099F\u09BF\u09B0 \u09A4\u09B2\u09C7 \u09B0\u09BE\u0996\u099B\u09BF\u09B2\u09BE\u09AE...",
+    englishExcerpt: "The waters of our Surma river were flowing brim to brim. The workers of Malnicherra tea garden gathered at the foot of Keane Bridge holding red banners. We had sealed our Nagri script manuscripts inside copper cylinders buried beneath the clay...",
+    fullTranscriptEn: "The waters of our Surma river were flowing brim to brim. The workers of Malnicherra tea garden gathered at the foot of Keane Bridge holding red banners. We had sealed our Nagri script manuscripts inside copper cylinders buried beneath the clay so the colonial-era police would not seize them. The women tea pickers sang songs of resistance in chaste Sylheti dialect, their woven wicker baskets resting beside them on the cobblestones. When the curfew was defied, the whole valley from Jaflong to Sreemangal echoed with one resolute cry.",
+    fullTranscriptBn: "\u0986\u09AE\u09B0\u09BE\u09B0 \u09B8\u09C1\u09B0\u09AE\u09BE\u09B0 \u09AA\u09BE\u09A8\u09BF \u09A4\u0996\u09A8 \u0995\u09BE\u09A8\u09BE\u09AF\u09BC \u0995\u09BE\u09A8\u09BE\u09AF\u09BC \u09AD\u09B0\u09A4\u09BF\u0964 \u09AE\u09BE\u09B2\u09A8\u09C0\u099B\u09A1\u09BC\u09BE\u09B0 \u099A\u09BE-\u09AC\u09BE\u0997\u09BE\u09A8\u09C7\u09B0 \u0995\u09BE\u09AE\u09B0\u09BE\u09B0\u09BE \u09B2\u09BE\u09B2 \u09A8\u09BF\u09B6\u09BE\u09A8 \u09B2\u0987\u09AF\u09BC\u09BE \u0995\u09C0\u09A8 \u09AC\u09CD\u09B0\u09BF\u099C\u09C7\u09B0 \u09AE\u09C1\u0996\u09C7 \u099C\u09A1\u09BC\u09CB \u09B9\u0987\u09B2\u09CB\u0964 \u09A8\u09BE\u0997\u09B0\u09C0 \u09B9\u09B0\u09AB\u09C7 \u09B2\u09C7\u0996\u09BE \u09AA\u09C1\u0981\u09A5\u09BF\u0997\u09C1\u09B2\u09BE \u0986\u09AE\u09B0\u09BE \u09A4\u09BE\u09AE\u09BE\u09B0 \u099A\u09CB\u0999\u09BE\u09AF\u09BC \u09AD\u0987\u09B0\u09BE \u09AE\u09BE\u099F\u09BF\u09B0 \u09A4\u09B2\u09C7 \u09B0\u09BE\u0996\u099B\u09BF\u09B2\u09BE\u09AE \u09AF\u09BE\u09A4\u09C7 \u09B8\u09B0\u0995\u09BE\u09B0\u09BF \u09AA\u09C1\u09B2\u09BF\u09B8\u09C7 \u09B9\u09BF\u0997\u09C1\u09A8 \u09AC\u09BE\u099C\u09C7\u09AF\u09BC\u09BE\u09AA\u09CD\u09A4 \u09A8\u09BE \u0995\u09B0\u09A4\u09C7 \u09AA\u09BE\u09B0\u09C7\u0964 \u099A\u09BE-\u09AC\u09BE\u0997\u09BE\u09A8\u09C7\u09B0 \u09AE\u09B9\u09BF\u09B2\u09BE\u09B0\u09BE \u09B8\u09C1\u09B0 \u0995\u0987\u09B0\u09BE \u09B8\u09BF\u09B2\u09C7\u099F\u09C7\u09B0 \u0990\u09A4\u09BF\u09B9\u09CD\u09AF\u09AC\u09BE\u09B9\u09C0 \u09AA\u09A6 \u0997\u09BE\u0987\u09A4\u09C7\u099B\u09BF\u09B2\u0964 \u0995\u09BE\u09B0\u09AB\u09BF\u0989 \u09AD\u09BE\u0987\u0999\u09CD\u0997\u09BE \u09AF\u0996\u09A8 \u09B9\u09BE\u099C\u09BE\u09B0 \u09AE\u09BE\u09A8\u09C1\u09B7 \u09B0\u09BE\u09B8\u09CD\u09A4\u09BE\u09AF\u09BC \u09A8\u09BE\u09AE\u09B2\u09CB, \u0995\u09C0\u09A8 \u09AC\u09CD\u09B0\u09BF\u099C\u09C7\u09B0 \u09B2\u09CB\u09B9\u09BE\u09B0 \u0997\u09BE\u09B0\u09CD\u09A1\u09BE\u09B0 \u09A5\u09C7\u0987\u0995\u09BE \u09B8\u09C1\u09B0\u09AE\u09BE\u09B0 \u09A2\u09C7\u0989 \u09AA\u09B0\u09CD\u09AF\u09A8\u09CD\u09A4 \u0995\u09C7\u0981\u09AA\u09C7 \u0989\u09A0\u099B\u09BF\u09B2\u0964",
+    entities: [
+      { category: "Person", name: "Dewan Mokhlesur Rahman", context: "Witness, Keeper of Nagri Manuscripts" },
+      { category: "Location", name: "Malnicherra Tea Estate", context: "Subcontinent oldest tea plantation (est. 1854)" },
+      { category: "Location", name: "Keane Bridge, Surma River", context: "Historic iron bridge entry to Sylhet" },
+      { category: "Artifact", name: "Sylheti Nagri Script Scrolls", context: "Alternative historic writing system of Eastern Bengal" },
+      { category: "Cultural Tradition", name: "Cha Sromik Gaan (Tea Labor Songs)", context: "Oral worker hymns of the Surma valley" },
+      { category: "Event", name: "Tea Garden General Strike 1968", context: "Early prelude to the 1969 Mass Uprising" }
+    ],
+    audioWaveformData: [20, 38, 59, 78, 86, 90, 75, 62, 54, 71, 84, 92, 79, 65, 58, 74, 88, 82, 69, 53, 64, 81, 89, 77, 60, 48, 59, 71, 52, 30],
+    provenance: "Recorded by the Sylhet Folklore Institute at Dargah Gate, Sylhet.",
+    interviewer: "Syed Rashed Ali (Archive Fellow)",
+    tags: ["Sylhet", "Sylheti Nagri", "Tea Garden Heritage", "1969 Mass Uprising", "Surma River"]
+  },
+  {
+    id: "bha-1970-bar-04",
+    accessionNumber: "BHA.1970.BAR.0058",
+    title: "The Great Floating Guava Harvest & The 1970 Bhola Cyclone",
+    bengaliTitle: "\u09AD\u09C0\u09AE\u09B0\u09C1\u09B2\u09C0\u09B0 \u09AD\u09BE\u09B8\u09AE\u09BE\u09A8 \u09AA\u09C7\u09AF\u09BC\u09BE\u09B0\u09BE \u09B9\u09BE\u099F \u0993 \u09B8\u09A4\u09CD\u09A4\u09B0\u09C7\u09B0 \u09AA\u09CD\u09B0\u09B2\u09AF\u09BC\u0982\u0995\u09BE\u09B0\u09C0 \u0997\u09CB\u09B0\u09CD\u0995\u09BF",
+    speakerName: "Anwara Begum",
+    speakerAge: 76,
+    speakerBirthYear: 1948,
+    speakerRole: "River Flotilla Elder & Matriarch",
+    district: "Barishal",
+    districtId: "barishal",
+    coordinates: [22.701, 90.3535],
+    locationDetail: "Bhimruli Floating Canal & Kirtankhola River, Barishal-Jhalakathi",
+    dialect: "Barishali (\u09AC\u09B0\u09BF\u09B6\u09BE\u0987\u09B2\u09CD\u09B2\u09BE)",
+    dialectCode: "bar",
+    era: "1970 Great Bhola Cyclone & Riverine Culture",
+    historicalPeriod: "Agrarian & Riverine Heritage",
+    recordingYear: 2024,
+    duration: "19:55",
+    durationSeconds: 1195,
+    summary: "A firsthand narrative of the November 12, 1970 Bhola cyclone\u2014the deadliest tropical cyclone in world history\u2014and how the canal-based floating guava fleet of Bhimruli became an improvised humanitarian flotilla saving hundreds of stranded island families.",
+    bengaliExcerpt: "\u0990 \u09A8\u09AD\u09C7\u09AE\u09CD\u09AC\u09B0\u09C7\u09B0 \u09B0\u09BE\u0987\u09A4\u09C7 \u09AC\u09BE\u09A4\u09BE\u09B8 \u09AF\u0996\u09A8 \u09AD\u09CB\u0981 \u09AD\u09CB\u0981 \u0995\u0987\u09B0\u09BE \u0997\u09B0\u09CD\u099C\u09A8 \u09AE\u09BE\u09B0\u09B2\u09CB, \u0995\u09C0\u09B0\u09CD\u09A4\u09A8\u0996\u09CB\u09B2\u09BE \u09A8\u09A6\u09C0\u09B0 \u09AA\u09BE\u09A8\u09BF \u0997\u09BE\u099B\u09AA\u09BE\u09B2\u09BE\u09B0 \u09AE\u09BE\u09A5\u09BE\u09B0 \u09B8\u09AE\u09BE\u09A8 \u0989\u0987\u09A0\u09BE \u0997\u09C7\u09B2\u0964 \u0986\u09AE\u09BE\u0997\u09CB \u09A1\u09BF\u0999\u09CD\u0997\u09BF \u09A8\u09CC\u0995\u09BE\u0997\u09C1\u09B2\u09BE \u099C\u09CB\u09AF\u09BC\u09BE\u09B0\u09C7\u09B0 \u099F\u09BE\u09A8\u09C7 \u09AC\u09BE\u0981\u09B6\u09AC\u09A8\u09C7\u09B0 \u0993\u09AA\u09B0 \u099A\u0987\u09A1\u09BC\u09BE \u09B0\u0987\u09B2\u09CB...",
+    englishExcerpt: "That November night when the gale roared like a wounded tiger, the waters of the Kirtankhola river rose as high as the treetop canopy. Our dinghy canoes were tossed right on top of the bamboo groves...",
+    fullTranscriptEn: "That November night when the gale roared like a wounded tiger, the waters of the Kirtankhola river rose as high as the treetop canopy. Our dinghy canoes were tossed right on top of the bamboo groves by the storm surge. In the dawn light, there was no land, only an endless ocean of muddy salt tide. Our guava market traders rallied over two hundred shallow country boats into the canals. For nine days, we rowed through floating debris, rescuing mothers and children clinging to betel nut palm trunks. The neglect from the central government in Islamabad after that cyclone was what finally sealed the fate of East Pakistan.",
+    fullTranscriptBn: "\u0990 \u09A8\u09AD\u09C7\u09AE\u09CD\u09AC\u09B0\u09C7\u09B0 \u09B0\u09BE\u0987\u09A4\u09C7 \u09AC\u09BE\u09A4\u09BE\u09B8 \u09AF\u0996\u09A8 \u09AD\u09CB\u0981 \u09AD\u09CB\u0981 \u0995\u0987\u09B0\u09BE \u0997\u09B0\u09CD\u099C\u09A8 \u09AE\u09BE\u09B0\u09B2\u09CB, \u0995\u09C0\u09B0\u09CD\u09A4\u09A8\u0996\u09CB\u09B2\u09BE \u09A8\u09A6\u09C0\u09B0 \u09AA\u09BE\u09A8\u09BF \u0997\u09BE\u099B\u09AA\u09BE\u09B2\u09BE\u09B0 \u09AE\u09BE\u09A5\u09BE\u09B0 \u09B8\u09AE\u09BE\u09A8 \u0989\u0987\u09A0\u09BE \u0997\u09C7\u09B2\u0964 \u0986\u09AE\u09BE\u0997\u09CB \u09A1\u09BF\u0999\u09CD\u0997\u09BF \u09A8\u09CC\u0995\u09BE\u0997\u09C1\u09B2\u09BE \u099C\u09CB\u09AF\u09BC\u09BE\u09B0\u09C7\u09B0 \u099F\u09BE\u09A8\u09C7 \u09AC\u09BE\u0981\u09B6\u09AC\u09A8\u09C7\u09B0 \u0993\u09AA\u09B0 \u099A\u0987\u09A1\u09BC\u09BE \u09B0\u0987\u09B2\u09CB\u0964 \u09AA\u09B0\u09A6\u09BF\u09A8 \u09AD\u09CB\u09B0\u09C7 \u0986\u09B0 \u0995\u09CB\u09A8\u09CB \u09AE\u09BE\u099F\u09BF \u099B\u09BF\u09B2\u09CB \u09A8\u09BE, \u09B6\u09C1\u09A7\u09C1 \u0995\u09BE\u09A6\u09BE\u09AA\u09BE\u09A8\u09BF \u0986\u09B0 \u0995\u09BE\u09A8\u09CD\u09A8\u09BE\u09B0 \u09B0\u09CB\u09B2\u0964 \u0986\u09AE\u09BE\u0997\u09CB \u09AD\u09C0\u09AE\u09B0\u09C1\u09B2\u09C0\u09B0 \u09AA\u09C7\u09AF\u09BC\u09BE\u09B0\u09BE \u09B9\u09BE\u099F\u09C7\u09B0 \u09AC\u09C7\u09AA\u09BE\u09B0\u09BF\u09B0\u09BE \u09B8\u09AC \u09A1\u09BF\u0999\u09CD\u0997\u09BF \u098F\u0995\u099C\u09BE\u09AF\u09BC\u0997\u09BE\u09AF\u09BC \u0995\u0987\u09B0\u09BE \u09AC\u09BE\u09A8\u09AD\u09BE\u09B8\u09BF \u09AE\u09BE\u09A8\u09C1\u09B7\u0997\u09CB \u0989\u09A6\u09CD\u09A7\u09BE\u09B0\u09C7 \u09A8\u09BE\u0987\u09AE\u09CD\u09AF\u09BE \u09AA\u09B0\u09B2\u09CB\u0964 \u09B8\u09C1\u09AA\u09BE\u09B0\u09BF \u0997\u09BE\u099B\u09C7\u09B0 \u09AE\u09BE\u09A5\u09BE\u09AF\u09BC \u0986\u099F\u0995\u09BE\u09AF\u09BC\u09BE \u09A5\u09BE\u0995\u09BE \u09AE\u09BE\u09AF\u09BC\u09C7\u09A6\u09C7\u09B0 \u0986\u09B0 \u09B6\u09BF\u09B6\u09C1\u09A6\u09C7\u09B0 \u09A8\u09BE\u09AE\u09BE\u0987\u09AF\u09BC\u09BE \u0986\u09A8\u09B2\u09BE\u09AE\u0964 \u0990 \u09AC\u09BF\u09AA\u09A6\u09C7\u09B0 \u09B8\u09AE\u09AF\u09BC \u09AA\u09B6\u09CD\u099A\u09BF\u09AE \u09AA\u09BE\u0995\u09BF\u09B8\u09CD\u09A4\u09BE\u09A8\u09C7\u09B0 \u09B8\u09B0\u0995\u09BE\u09B0 \u0986\u09AE\u09BE\u0997\u09CB\u09B0\u09C7 \u09B8\u09BE\u09B9\u09BE\u09AF\u09CD\u09AF \u09A8\u09BE \u0995\u0987\u09B0\u09BE \u09AF\u09C7 \u09A8\u09BF\u09B7\u09CD\u09A0\u09C1\u09B0\u09A4\u09BE \u09A6\u09C7\u0996\u09BE\u0987\u099B\u09BF\u09B2, \u09B9\u09C7\u0987\u09A1\u09BE\u0987 \u09B8\u09AC\u09BE\u09B0 \u099A\u09CB\u0996 \u0996\u09C1\u0987\u09B2\u09BE \u09A6\u09BF\u099B\u09BF\u09B2\u09CB\u0964",
+    entities: [
+      { category: "Person", name: "Anwara Begum", context: "Flotilla rescue coordinator & narrator" },
+      { category: "Location", name: "Bhimruli Floating Market", context: "Canal network between Barishal & Jhalakathi" },
+      { category: "Location", name: "Kirtankhola River Basin", context: "Major southern river artery" },
+      { category: "Event", name: "1970 Bhola Cyclone (\u0997\u09CB\u09B0\u09CD\u0995\u09BF)", context: "Deadliest cyclone in recorded human history" },
+      { category: "Cultural Tradition", name: "Canal Flotilla Mutual Aid", context: "Indigenous riverine rescue protocols" },
+      { category: "Artifact", name: "Kosha Boat (\u0995\u09CB\u09B7\u09BE \u09A8\u09CC\u0995\u09BE)", context: "Shallow draft canal vessel built from Sundari wood" }
+    ],
+    audioWaveformData: [15, 29, 48, 67, 81, 95, 98, 87, 72, 60, 50, 68, 85, 90, 78, 64, 55, 71, 84, 79, 63, 49, 62, 79, 87, 73, 56, 42, 31, 20],
+    provenance: "Recorded by the Southern Delta Documentation Project aboard a river barge at Bhimruli.",
+    interviewer: "Kamrul Hasan (Senior Ethnomusicologist)",
+    tags: ["Barishal", "1970 Cyclone", "Floating Market", "Riverine Culture", "Barishali Dialect"]
+  },
+  {
+    id: "bha-1960-raj-05",
+    accessionNumber: "BHA.1960.RAJ.0014",
+    title: "Padma Silk Looms & The Chalan Beel Handloom Guilds",
+    bengaliTitle: "\u09AA\u09A6\u09CD\u09AE\u09BE\u09AA\u09BE\u09A1\u09BC\u09C7\u09B0 \u09B0\u09C7\u09B6\u09AE \u09A4\u09BE\u0981\u09A4 \u0993 \u099A\u09B2\u09A8\u09AC\u09BF\u09B2 \u09B2\u09CB\u0995\u09B8\u0982\u09B8\u09CD\u0995\u09C3\u09A4\u09BF",
+    speakerName: "Harun-or-Rashid",
+    speakerAge: 80,
+    speakerBirthYear: 1944,
+    speakerRole: "Master Silk Weaver & Guild Patriarch",
+    district: "Rajshahi",
+    districtId: "rajshahi",
+    coordinates: [24.3745, 88.6042],
+    locationDetail: "Bholahat & Silk Factory Ward, Rajshahi",
+    dialect: "Varendra (\u09AC\u09B0\u09C7\u09A8\u09CD\u09A6\u09CD\u09B0\u09C0 \u09AC\u09BE\u0982\u09B2\u09BE)",
+    dialectCode: "raj",
+    era: "1960s Agrarian Transformation",
+    historicalPeriod: "Agrarian & Riverine Heritage",
+    recordingYear: 2023,
+    duration: "22:10",
+    durationSeconds: 1330,
+    summary: "A deep technical and cultural recounting of the legendary Rajshahi mulberry silk industry during the 1960s. Documents traditional silkworm cocoon rearing, shifting alluvial sandbars of the Padma, and the oral songs sung by master handloom weavers.",
+    bengaliExcerpt: "\u09A4\u09C1\u0981\u09A4 \u0997\u09BE\u099B\u09C7\u09B0 \u09AA\u09BE\u09A4\u09BE \u09AF\u0996\u09A8 \u0995\u099A\u09BF \u09A5\u09BE\u0995\u09A4\u09CB, \u09B0\u09C7\u09B6\u09AE \u09AA\u09CB\u0995\u09BE\u09B0 \u09A1\u09BF\u09AE\u09CD\u09AC \u09AB\u09C1\u099F\u09BE\u09AF\u09BC\u09BE \u09AC\u09BE\u0981\u09B6\u09C7\u09B0 \u09A1\u09BE\u09B2\u09BE\u09AF\u09BC \u09B8\u09BE\u099C\u09BE\u0987\u09AF\u09BC\u09BE \u09A6\u09C7\u0993\u09AF\u09BC\u09BE \u09B9\u0987\u09A4\u09CB\u0964 \u09AA\u09A6\u09CD\u09AE\u09BE \u09A8\u09A6\u09C0 \u09A4\u09BF\u09A8\u09AC\u09BE\u09B0 \u09A4\u09BE\u09B0 \u0998\u09BE\u099F \u09AC\u09A6\u09B2\u09BE\u0987\u099B\u09BF\u09B2, \u0986\u09AE\u09B0\u09BE \u09B0\u09BE\u09A4\u09C7\u09B0 \u0986\u0981\u09A7\u09BE\u09B0\u09C7 \u0986\u09B8\u09CD\u09A4 \u0995\u09BE\u09A0\u09C7\u09B0 \u09A4\u09BE\u0981\u09A4 \u09A8\u09CC\u0995\u09BE\u09AF\u09BC \u09A4\u09C1\u0987\u09B2\u09CD\u09B2\u09BE \u09AA\u09BE\u09A1\u09BC \u09B9\u0987\u099B\u09BF\u09B2\u09BE\u09AE...",
+    englishExcerpt: "When the mulberry leaves sprouted fresh and tender, we hatched the silkworm larvae onto woven bamboo trays. The Padma river changed its banks three times; overnight we disassembled whole wooden handlooms onto riverboats...",
+    fullTranscriptEn: "When the mulberry leaves sprouted fresh and tender, we hatched the silkworm larvae onto woven bamboo trays. The Padma river changed its banks three times in my youth; overnight we disassembled whole wooden handlooms and loaded them onto country boats to evade the shifting erosion. The silk yarn produced in Rajshahi was spun so fine that a full five-yard sari could pass through an antique gold signet ring. We sang weaving songs to keep the rhythmic shuttle moving back and forth from sunrise to dusk.",
+    fullTranscriptBn: "\u09A4\u09C1\u0981\u09A4 \u0997\u09BE\u099B\u09C7\u09B0 \u09AA\u09BE\u09A4\u09BE \u09AF\u0996\u09A8 \u0995\u099A\u09BF \u09A5\u09BE\u0995\u09A4\u09CB, \u09B0\u09C7\u09B6\u09AE \u09AA\u09CB\u0995\u09BE\u09B0 \u09A1\u09BF\u09AE\u09CD\u09AC \u09AB\u09C1\u099F\u09BE\u09AF\u09BC\u09BE \u09AC\u09BE\u0981\u09B6\u09C7\u09B0 \u09A1\u09BE\u09B2\u09BE\u09AF\u09BC \u09B8\u09BE\u099C\u09BE\u0987\u09AF\u09BC\u09BE \u09A6\u09C7\u0993\u09AF\u09BC\u09BE \u09B9\u0987\u09A4\u09CB\u0964 \u09AA\u09A6\u09CD\u09AE\u09BE \u09A8\u09A6\u09C0 \u09A4\u09BF\u09A8\u09AC\u09BE\u09B0 \u09A4\u09BE\u09B0 \u0998\u09BE\u099F \u09AC\u09A6\u09B2\u09BE\u0987\u099B\u09BF\u09B2, \u0986\u09AE\u09B0\u09BE \u09B0\u09BE\u09A4\u09C7\u09B0 \u0986\u0981\u09A7\u09BE\u09B0\u09C7 \u0986\u09B8\u09CD\u09A4 \u0995\u09BE\u09A0\u09C7\u09B0 \u09A4\u09BE\u0981\u09A4 \u09A8\u09CC\u0995\u09BE\u09AF\u09BC \u09A4\u09C1\u0987\u09B2\u09CD\u09B2\u09BE \u09AA\u09BE\u09A1\u09BC \u09B9\u0987\u099B\u09BF\u09B2\u09BE\u09AE \u09AD\u09BE\u0999\u09A8 \u098F\u09A1\u09BC\u09BE\u0987\u09A4\u09C7\u0964 \u09B0\u09BE\u099C\u09B6\u09BE\u09B9\u09C0\u09B0 \u09B0\u09C7\u09B6\u09AE\u09C7\u09B0 \u09B8\u09C1\u09A4\u09BE \u098F\u09A4\u09CB \u09AE\u09BF\u09B9\u09BF \u09B9\u0987\u09A4\u09CB \u09AF\u09C7 \u0986\u09B8\u09CD\u09A4 \u09AA\u09BE\u0981\u099A \u0997\u099C\u09C7\u09B0 \u09B6\u09BE\u09A1\u09BC\u09BF \u0986\u0999\u09C1\u09B2\u09C7\u09B0 \u0986\u0982\u099F\u09BF\u09B0 \u09AD\u09C7\u09A4\u09B0 \u09A6\u09BF\u09AF\u09BC\u09BE \u0997\u09B2\u09BE\u0987\u09AF\u09BC\u09BE \u09A8\u09C7\u0993\u09AF\u09BC\u09BE \u09AF\u09BE\u0987\u09A4\u09CB\u0964 \u09B8\u0995\u09BE\u09B2 \u09A5\u09C7\u0987\u0995\u09BE \u09B8\u09A8\u09CD\u09A7\u09CD\u09AF\u09BE \u09A4\u09BE\u0981\u09A4\u09C7\u09B0 \u09AE\u09BE\u0995\u09C1 \u099A\u09BE\u09B2\u09BE\u0987\u09A4\u09C7 \u099A\u09BE\u09B2\u09BE\u0987\u09A4\u09C7 \u0986\u09AE\u09B0\u09BE \u09AC\u09B0\u09C7\u09A8\u09CD\u09A6\u09CD\u09B0 \u0985\u099E\u09CD\u099A\u09B2\u09C7\u09B0 \u09AA\u09C1\u09B0\u09A8\u09CB \u0997\u09BE\u0981\u09A5\u09BE \u0997\u09BE\u09A8 \u0997\u09BE\u0987\u09A4\u09BE\u09AE\u0964",
+    entities: [
+      { category: "Person", name: "Harun-or-Rashid", context: "Master silk weaver & oral singer" },
+      { category: "Location", name: "Padma River Embankment", context: "Rajshahi western bank" },
+      { category: "Location", name: "Bholahat Mulberry Fields", context: "Historic silk cluster" },
+      { category: "Artifact", name: "Pit Loom (\u0996\u09BE\u0981\u09A6\u09BE \u09A4\u09BE\u0981\u09A4)", context: "Subterranean handloom structure" },
+      { category: "Cultural Tradition", name: "Tanti Gaan (Weaving Ballads)", context: "Rhythmic oral work-chants" }
+    ],
+    audioWaveformData: [14, 25, 42, 60, 75, 88, 77, 65, 54, 70, 83, 89, 72, 58, 64, 78, 85, 71, 57, 46, 59, 76, 84, 69, 53, 41, 55, 68, 48, 22],
+    provenance: "Recorded by the Varendra Research Museum archival team at Silk Town, Rajshahi.",
+    interviewer: "Dr. Shahnoor Alam (Senior Curator)",
+    tags: ["Rajshahi", "Padma River", "Silk Heritage", "Handloom Guilds", "Varendra Dialect"]
+  },
+  {
+    id: "bha-1971-khl-06",
+    accessionNumber: "BHA.1971.KHL.0027",
+    title: "The Mangrove Woodcutters & Bonbibi Puran in the Shadow of War",
+    bengaliTitle: "\u09B8\u09C1\u09A8\u09CD\u09A6\u09B0\u09AC\u09A8\u09C7\u09B0 \u09AC\u09BE\u0993\u09AF\u09BC\u09BE\u09B2\u09BF, \u09AC\u09A8\u09AC\u09BF\u09AC\u09BF \u09AA\u09C1\u09B0\u09BE\u09A3 \u0993 \u098F\u0995\u09BE\u09A4\u09CD\u09A4\u09B0\u09C7\u09B0 \u09A8\u09A6\u09C0\u09AA\u09A5",
+    speakerName: "Subol Chandra Das",
+    speakerAge: 74,
+    speakerBirthYear: 1950,
+    speakerRole: "Bawali (Woodcutter) Guild Leader & Storyteller",
+    district: "Khulna",
+    districtId: "khulna",
+    coordinates: [22.8456, 89.5403],
+    locationDetail: "Pasur River & Sundarbans Mangrove Fringe, Mongla",
+    dialect: "Southern Coastal Bangla (\u0996\u09C1\u09B2\u09A8\u09BE-\u09AC\u09BE\u0997\u09C7\u09B0\u09B9\u09BE\u099F)",
+    dialectCode: "khl",
+    era: "1971 Liberation War & Forest Commons",
+    historicalPeriod: "Liberation War (1971)",
+    recordingYear: 2022,
+    duration: "27:40",
+    durationSeconds: 1660,
+    summary: "A mesmerizing account by a veteran Sundarbans bawali (woodcutter) detailing how the dense mangrove creeks sheltered freedom fighters in 1971. Explains the ancient Bonbibi rituals recited by Hindu and Muslim woodcutters alike before braving Royal Bengal tigers.",
+    bengaliExcerpt: "\u09B8\u09C1\u09A8\u09CD\u09A6\u09B0\u09AC\u09A8\u09C7\u09B0 \u09AA\u09B6\u09C1\u09B0 \u09A8\u09A6\u09C0\u09B0 \u099A\u09B0\u09C7 \u0986\u09AE\u09B0\u09BE \u09AF\u0996\u09A8 \u0997\u09CB\u09B2\u09AA\u09BE\u09A4\u09BE \u0995\u09BE\u099F\u09A4\u09C7 \u09A8\u09BE\u09AE\u09A4\u09BE\u09AE, \u09AC\u09BE\u0998\u09C7\u09B0 \u09AD\u09AF\u09BC\u09C7 \u09AA\u09CD\u09B0\u09A5\u09AE\u09C7 \u09AC\u09A8\u09AC\u09BF\u09AC\u09BF\u09B0 \u09A8\u09BE\u09AE\u09C7 \u09B6\u09BF\u09B0\u09A8\u09BF \u09A6\u09BF\u09A4\u09BE\u09AE\u0964 \u09B9\u09BF\u09A8\u09CD\u09A6\u09C1-\u09AE\u09C1\u09B8\u09B2\u09AE\u09BE\u09A8 \u0986\u09AE\u09B0\u09BE \u09B8\u09AC\u09BE\u0987 \u098F\u0995\u0987 \u09AE\u09A8\u09CD\u09A4\u09CD\u09B0\u09C7 \u09AC\u09A8\u09C7 \u09A2\u09C1\u0995\u09A4\u09BE\u09AE\u0964 \u098F\u0995\u09BE\u09A4\u09CD\u09A4\u09B0\u09C7 \u0990 \u098F\u0995\u0987 \u0997\u09B9\u09C0\u09A8 \u0996\u09BE\u0981\u09A1\u09BC\u09BF\u09B0 \u09AD\u09C7\u09A4\u09B0 \u09AE\u09C1\u0995\u09CD\u09A4\u09BF\u09AF\u09CB\u09A6\u09CD\u09A7\u09BE\u09B0\u09BE \u0995\u09CD\u09AF\u09BE\u09AE\u09CD\u09AA \u0995\u09B0\u099B\u09BF\u09B2\u09CB...",
+    englishExcerpt: "When we stepped ashore along the Pasur river in the Sundarbans to harvest nipa palm, we first offered sweets in the name of Bonbibi to ward off the tiger. Hindu and Muslim, we entered the forest with the very same prayer...",
+    fullTranscriptEn: "When we stepped ashore along the Pasur river in the Sundarbans to harvest nipa palm, we first offered sweets in the name of Bonbibi to ward off the tiger. Hindu and Muslim, we entered the forest with the very same prayer. In 1971, those very same labyrinthine mangrove creeks concealed the Mukti Bahini camps. The gunboats of the occupation army were too heavy to navigate through the low tide mudflats, but our wooden bawali boats slipped silently through the pneumatophores under the cover of night mist.",
+    fullTranscriptBn: "\u09B8\u09C1\u09A8\u09CD\u09A6\u09B0\u09AC\u09A8\u09C7\u09B0 \u09AA\u09B6\u09C1\u09B0 \u09A8\u09A6\u09C0\u09B0 \u099A\u09B0\u09C7 \u0986\u09AE\u09B0\u09BE \u09AF\u0996\u09A8 \u0997\u09CB\u09B2\u09AA\u09BE\u09A4\u09BE \u0995\u09BE\u099F\u09A4\u09C7 \u09A8\u09BE\u09AE\u09A4\u09BE\u09AE, \u09AC\u09BE\u0998\u09C7\u09B0 \u09AD\u09AF\u09BC\u09C7 \u09AA\u09CD\u09B0\u09A5\u09AE\u09C7 \u09AC\u09A8\u09AC\u09BF\u09AC\u09BF\u09B0 \u09A8\u09BE\u09AE\u09C7 \u09B6\u09BF\u09B0\u09A8\u09BF \u09A6\u09BF\u09A4\u09BE\u09AE\u0964 \u09B9\u09BF\u09A8\u09CD\u09A6\u09C1-\u09AE\u09C1\u09B8\u09B2\u09AE\u09BE\u09A8 \u0986\u09AE\u09B0\u09BE \u09B8\u09AC\u09BE\u0987 \u098F\u0995\u0987 \u09AE\u09A8\u09CD\u09A4\u09CD\u09B0\u09C7 \u09AC\u09A8\u09C7 \u09A2\u09C1\u0995\u09A4\u09BE\u09AE\u0964 \u098F\u0995\u09BE\u09A4\u09CD\u09A4\u09B0\u09C7 \u0990 \u098F\u0995\u0987 \u0997\u09B9\u09C0\u09A8 \u0996\u09BE\u0981\u09A1\u09BC\u09BF\u09B0 \u09AD\u09C7\u09A4\u09B0 \u09AE\u09C1\u0995\u09CD\u09A4\u09BF\u09AF\u09CB\u09A6\u09CD\u09A7\u09BE\u09B0\u09BE \u0995\u09CD\u09AF\u09BE\u09AE\u09CD\u09AA \u0995\u09B0\u099B\u09BF\u09B2\u09CB\u0964 \u09AA\u09BE\u0995\u09BF\u09B8\u09CD\u09A4\u09BE\u09A8\u09BF \u0997\u09BE\u09A8\u09AC\u09CB\u099F\u0997\u09C1\u09B2\u09BE \u0996\u09BE\u09B2\u09C7\u09B0 \u099A\u09B0\u09C7 \u0986\u0987\u099F\u0995\u09BE \u09AF\u09BE\u0987\u09A4\u09CB, \u0995\u09BF\u09A8\u09CD\u09A4\u09C1 \u0986\u09AE\u09BE\u0997\u09CB \u09B6\u09BE\u09B2 \u0995\u09BE\u09A0\u09C7\u09B0 \u099B\u09CB\u099F \u09A1\u09BF\u0999\u09CD\u0997\u09BF\u0997\u09C1\u09B2\u09BE \u099C\u09CB\u09AF\u09BC\u09BE\u09B0\u09C7\u09B0 \u0985\u09AA\u09C7\u0995\u09CD\u09B7\u09BE\u09AF\u09BC \u09B6\u09CD\u09AC\u09BE\u09B8\u09AE\u09C2\u09B2\u09C7\u09B0 \u09AD\u09C7\u09A4\u09B0 \u09A6\u09BF\u09DF\u09BE \u09B0\u09BE\u09A4\u09C7\u09B0 \u0995\u09C1\u09AF\u09BC\u09BE\u09B6\u09BE\u09AF\u09BC \u09A8\u09BF\u0983\u09B6\u09AC\u09CD\u09A6\u09C7 \u09AA\u09BE\u09B0 \u09B9\u0987\u09AF\u09BC\u09BE \u09AF\u09BE\u0987\u09A4\u09CB\u0964",
+    entities: [
+      { category: "Person", name: "Subol Chandra Das", context: "Veteran forest elder & oral singer" },
+      { category: "Location", name: "Pasur River & Mongla Estuary", context: "Southern coastal gateway" },
+      { category: "Location", name: "Sundarbans Mangrove Reserve", context: "World largest tidal halophytic mangrove" },
+      { category: "Cultural Tradition", name: "Bonbibi Jahuranama", context: "Syncretic forest folklore shared across faiths" },
+      { category: "Event", name: "Sundarbans Mukti Bahini Guerrilla Base", context: "Sector 9 clandestine river resistance" }
+    ],
+    audioWaveformData: [22, 40, 61, 79, 91, 94, 82, 66, 58, 73, 87, 93, 81, 67, 59, 76, 89, 85, 71, 55, 68, 83, 90, 78, 62, 51, 63, 77, 56, 33],
+    provenance: "Recorded by the Coastal Peoples Oral History Archive aboard a woodcutter vessel at Mongla.",
+    interviewer: "Nusrat Jahan (Field Researcher)",
+    tags: ["Sundarbans", "Khulna", "1971 Resistance", "Bonbibi Folklore", "Mangrove Ecology"]
+  }
+];
+var DISTRICT_MAP_CONFIG = [
+  { id: "dhaka", name: "Dhaka", bengaliName: "\u09A2\u09BE\u0995\u09BE", coords: [23.7104, 90.4074], storyCount: 48, region: "Central" },
+  { id: "sylhet", name: "Sylhet", bengaliName: "\u09B8\u09BF\u09B2\u09C7\u099F", coords: [24.8949, 91.8687], storyCount: 32, region: "North-East" },
+  { id: "barishal", name: "Barishal", bengaliName: "\u09AC\u09B0\u09BF\u09B6\u09BE\u09B2", coords: [22.701, 90.3535], storyCount: 29, region: "South Delta" },
+  { id: "chattogram", name: "Chattogram", bengaliName: "\u099A\u099F\u09CD\u099F\u0997\u09CD\u09B0\u09BE\u09AE", coords: [22.3569, 91.7832], storyCount: 41, region: "South-East Port" },
+  { id: "rajshahi", name: "Rajshahi", bengaliName: "\u09B0\u09BE\u099C\u09B6\u09BE\u09B9\u09C0", coords: [24.3745, 88.6042], storyCount: 26, region: "North-West" },
+  { id: "khulna", name: "Khulna", bengaliName: "\u0996\u09C1\u09B2\u09A8\u09BE", coords: [22.8456, 89.5403], storyCount: 24, region: "South-West Coast" }
+];
+var DEMOGRAPHIC_METRICS = {
+  totalHours: "412.5 hrs",
+  totalRecordings: 200,
+  activeDistricts: 64,
+  featuredDistricts: 6,
+  distinctDialects: 12,
+  identifiedEntities: 1480,
+  thematicBreakdown: [
+    { theme: "1971 Liberation War Testimonies", count: 84, percentage: 42, color: "#9A3412" },
+    { theme: "Riverine Culture & Folk Ecology", count: 46, percentage: 23, color: "#0F766E" },
+    { theme: "Language Movement (1952) & Early Autonomy", count: 32, percentage: 16, color: "#4338CA" },
+    { theme: "Partition of Bengal (1947) & Displacements", count: 22, percentage: 11, color: "#B45309" },
+    { theme: "Indigenous Crafts, Silk & Tea Traditions", count: 16, percentage: 8, color: "#15803D" }
+  ],
+  ageDemographics: [
+    { group: "Centenarians (90+ yrs)", count: 28, label: "Eye-witnesses to 1947 Partition & 1952" },
+    { group: "Elders (75\u201389 yrs)", count: 94, label: "Prime combatants & organizers of 1971" },
+    { group: "Senior Custodians (60\u201374 yrs)", count: 56, label: "Childhood survivors of 1970 cyclone & liberation" },
+    { group: "Folk Descendants (40\u201359 yrs)", count: 22, label: "Oral poetry, Nagri script & song bearers" }
+  ]
+};
+var STUDIO_SAMPLE_PRESETS = [
+  {
+    id: "preset-1",
+    title: "1971 Sector 9 Flotilla Veteran (Barishal)",
+    speakerName: "Nurul Islam Hawladar (Age 82)",
+    district: "Barishal",
+    dialect: "Barishali",
+    era: "1971 Liberation War",
+    audioDuration: "00:48",
+    transcriptBn: "\u09B8\u09A8\u09CD\u09A7\u09CD\u09AF\u09BE \u09A8\u09BE\u09AE\u09B2\u09C7\u0987 \u0986\u09AE\u09B0\u09BE \u0995\u09C0\u09B0\u09CD\u09A4\u09A8\u0996\u09CB\u09B2\u09BE \u09A8\u09A6\u09C0 \u09A5\u09C7\u0987\u0995\u09BE \u0997\u09BE\u09A8\u09AC\u09CB\u099F\u09C7\u09B0 \u0986\u09B2\u09CB \u09A6\u09C7\u0996\u09A4\u09BE\u09AE\u0964 \u09AE\u09C1\u0995\u09CD\u09A4\u09BF\u09AC\u09BE\u09B9\u09BF\u09A8\u09C0\u09B0 \u099B\u09C7\u09B2\u09C7\u09B0\u09BE \u09AF\u0996\u09A8 \u0995\u099E\u09CD\u099A\u09BF \u0995\u09BE\u099F\u09BE\u09B0 \u09B8\u0982\u0995\u09C7\u09A4 \u09A6\u09BF\u09B2\u09CB, \u0986\u09AE\u09B0\u09BE \u09A4\u0995\u09CD\u09B7\u09C1\u09A8\u09BF \u09A6\u09B6\u099F\u09BE \u09A1\u09BF\u0999\u09CD\u0997\u09BF \u09B8\u09BE\u099C\u09BE\u0987\u09AF\u09BC\u09BE \u09A7\u09BE\u09A8\u09B8\u09BF\u0981\u09A1\u09BC\u09BF \u09A8\u09A6\u09C0\u09B0 \u09AC\u09BE\u0981\u0995\u09C7 \u09AA\u09BE\u09A0\u09BE\u0987\u09AF\u09BC\u09BE \u09A6\u09BF\u09B2\u09BE\u09AE\u0964 \u0990\u0996\u09BE\u09A8\u09C7 \u0995\u09CD\u09AF\u09BE\u09AE\u09CD\u09AA \u0986\u099B\u09BF\u09B2\u09CB \u09B8\u09C7\u0995\u09CD\u099F\u09B0 \u09A8\u09AF\u09BC\u09C7\u09B0\u0964",
+    transcriptEn: "As soon as dusk fell, we would spot the spotlight beams of the enemy gunboats from the Kirtankhola river. When the Mukti Bahini fighters gave the signal with bamboo stick taps, we immediately readied ten canoes and dispatched them to the bend of the Dhansiri river where Sector 9 headquarters was hidden.",
+    entities: [
+      { category: "Person", name: "Major M. A. Jalil", context: "Sector 9 Commander" },
+      { category: "Location", name: "Dhansiri River & Kirtankhola", context: "Barishal river junction" },
+      { category: "Event", name: "Sector 9 Flotilla Supply Route", context: "June 1971 amphibious operations" },
+      { category: "Cultural Tradition", name: "River Drum & Bamboo Signal", context: "Acoustic warning system across wetlands" }
+    ]
+  },
+  {
+    id: "preset-2",
+    title: "Old Dhaka Conch Shell Master (Sankhari Bazar)",
+    speakerName: "Gouranga Chandra Shankhari (Age 78)",
+    district: "Dhaka",
+    dialect: "Puran Dhakaiya",
+    era: "1950s Artisan Trade & 1971",
+    audioDuration: "00:42",
+    transcriptBn: "\u0986\u09AE\u09BE\u09B0 \u09AC\u09BE\u09AA\u09C7 \u09B6\u09CD\u09B0\u09C0\u09B2\u0999\u09CD\u0995\u09BE \u09A5\u09C7\u0987\u0995\u09BE \u0986\u09B8\u09BE \u09B6\u09BE\u0981\u0996 \u0995\u09BE\u099F\u09A4\u09CB \u099A\u09BE\u0981\u09A6\u09C7\u09B0 \u0995\u09B0\u09BE\u09A4 \u09A6\u09BF\u09AF\u09BC\u09BE\u0964 \u09E7\u09EF\u09ED\u09E7 \u098F\u09B0 \u09AE\u09BE\u09B0\u09CD\u099A\u09C7 \u09AF\u0996\u09A8 \u09AE\u09BF\u09B2\u09BF\u099F\u09BE\u09B0\u09BF\u09B0\u09BE \u09B8\u09A6\u09B0\u0998\u09BE\u099F\u09C7\u09B0 \u09A6\u09BF\u0995 \u09A6\u09BF\u09AF\u09BC\u09BE \u09A2\u09C1\u0995\u09B2\u09CB, \u0986\u09AE\u09B0\u09BE \u09A0\u09BE\u0995\u09C1\u09B0 \u0998\u09B0\u09C7\u09B0 \u09AE\u09C7\u099D\u09C7\u09B0 \u09A4\u09B2\u09C7 \u0995\u09AF\u09BC\u09C7\u0995\u09B6\u09CB \u09AC\u099B\u09B0\u09C7\u09B0 \u09AA\u09C1\u09B0\u09BE\u09A8 \u09A8\u0995\u09B6\u09BE\u09B0 \u0995\u09B0\u09BE\u09A4 \u09B2\u09C1\u0995\u09BE\u0987\u09AF\u09BC\u09BE \u09B0\u09BE\u0996\u099B\u09BF\u09B2\u09BE\u09AE\u0964",
+    transcriptEn: "My father used to slice sea-conch shells imported from Ceylon using crescent steel saws. In March 1971 when the military came marching from the direction of Sadarghat, we hid our century-old heirloom engraving saws beneath the stone floor of the family shrine.",
+    entities: [
+      { category: "Person", name: "Gouranga Chandra Shankhari", context: "Fourth generation master artisan" },
+      { category: "Location", name: "Sankhari Bazar, Dhaka", context: "Historic conch artisans quarters" },
+      { category: "Artifact", name: "Crescent Conch Saw (\u099A\u09BE\u0981\u09A6\u09C7\u09B0 \u0995\u09B0\u09BE\u09A4)", context: "Specialized semicircular steel hand tool" },
+      { category: "Event", name: "March 1971 Old Dhaka Crackdown", context: "Operation Searchlight aftermath" }
+    ]
+  },
+  {
+    id: "preset-3",
+    title: "Surma River Nagri Manuscript Keeper (Sylhet)",
+    speakerName: "Syeda Meherunnessa (Age 84)",
+    district: "Sylhet",
+    dialect: "Sylheti",
+    era: "1960s Folk Resistance",
+    audioDuration: "00:52",
+    transcriptBn: "\u0986\u09AE\u09B0\u09BE\u09B0 \u0998\u09B0\u09C7 \u09B8\u09BF\u09B2\u099F\u09C0 \u09A8\u09BE\u0997\u09B0\u09C0 \u09B9\u09B0\u09AB\u09C7\u09B0 \u09A4\u09BF\u09A8\u09B6\u09CB \u09AC\u099B\u09B0\u09C7\u09B0 \u09AA\u09C1\u09B0\u09BE\u09A8 \u09B9\u09BE\u09B2\u09BE\u09A4\u09C1\u09A8\u09CD\u09A8\u09AC\u09C0 \u09AA\u09C1\u0981\u09A5\u09BF \u0986\u099B\u09BF\u09B2\u0964 \u0986\u09AE\u09BE\u09B0 \u09A8\u09BE\u09A8\u09C0 \u09B8\u09C1\u09A8\u09CD\u09A6\u09B0 \u0995\u0987\u09B0\u09BE \u09AC\u09BE\u0981\u09B6\u09C7\u09B0 \u099B\u09BE\u09B2\u09C7 \u09AA\u09C7\u0981\u099A\u09BE\u0987\u09AF\u09BC\u09BE \u09B8\u09BF\u09B2\u09AE\u09CB\u09B9\u09B0 \u09AE\u09BE\u09B0\u09BF\u09AF\u09BC\u09BE \u09B0\u09BE\u0996\u099B\u09BF\u09B2\u0964 \u09B8\u09C1\u09B0\u09AE\u09BE\u09B0 \u09A4\u09C1\u09AB\u09BE\u09A8\u09C7 \u0998\u09B0 \u09AD\u09BE\u0987\u0999\u09CD\u0997\u09BE \u0997\u09C7\u09B2\u0993 \u09AA\u09C1\u0981\u09A5\u09BF\u099F\u09BE \u0986\u09AE\u09B0\u09BE \u09AD\u09BE\u09B8\u09BE\u0987\u09AF\u09BC\u09BE \u09B0\u0995\u09CD\u09B7\u09BE \u0995\u09B0\u099B\u09BF\u09B2\u09BE\u09AE\u0964",
+    transcriptEn: "In our home we preserved a three-hundred-year-old Halat-un-Nabi manuscript written in Sylheti Nagri script. My grandmother had wrapped it securely in woven bamboo bark and sealed it with natural beeswax. Even when the monsoon floods of the Surma damaged the house, we kept the scroll afloat in a wooden trunk.",
+    entities: [
+      { category: "Location", name: "Surma River Basin, Sylhet", context: "Riverine floodplain of north-eastern Bengal" },
+      { category: "Artifact", name: "Sylheti Nagri Manuscript (\u09A8\u09BE\u0997\u09B0\u09C0 \u09AA\u09C1\u0981\u09A5\u09BF)", context: "Alternative Bengali writing script" },
+      { category: "Cultural Tradition", name: "Puthi Path (\u09AA\u09C1\u0981\u09A5\u09BF \u09AA\u09BE\u09A0)", context: "Communal melodic reading tradition" }
+    ]
+  }
+];
+
+// src/utils/audioSynthesizer.ts
+var AudioSynthesizer = class {
+  constructor() {
+    this.ctx = null;
+    this.isPlaying = false;
+    this.currentStoryId = null;
+    this.startTime = 0;
+    this.pausedAt = 0;
+    this.durationSeconds = 60;
+    this.playbackRate = 1;
+    this.volume = 0.8;
+    // Nodes
+    this.gainNode = null;
+    this.analyser = null;
+    this.oscillator1 = null;
+    this.oscillator2 = null;
+    this.noiseNode = null;
+    this.filterNode = null;
+    this.timerInterval = null;
+    this.onTimeUpdateCallback = null;
+    this.onEndCallback = null;
+  }
+  initContext() {
+    if (!this.ctx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioContextClass();
+    }
+    if (this.ctx.state === "suspended") {
+      this.ctx.resume();
+    }
+  }
+  getAnalyser() {
+    return this.analyser;
+  }
+  playStory(storyId, durationSeconds, startOffset = 0, onTimeUpdate, onEnd) {
+    this.initContext();
+    if (!this.ctx) return;
+    if (this.isPlaying && this.currentStoryId === storyId) {
+      return;
+    }
+    this.stop();
+    this.currentStoryId = storyId;
+    this.durationSeconds = durationSeconds;
+    this.pausedAt = startOffset;
+    this.onTimeUpdateCallback = onTimeUpdate || null;
+    this.onEndCallback = onEnd || null;
+    this.gainNode = this.ctx.createGain();
+    this.gainNode.gain.setValueAtTime(this.volume * 0.25, this.ctx.currentTime);
+    this.analyser = this.ctx.createAnalyser();
+    this.analyser.fftSize = 64;
+    this.filterNode = this.ctx.createBiquadFilter();
+    this.filterNode.type = "lowpass";
+    this.filterNode.frequency.setValueAtTime(1200, this.ctx.currentTime);
+    this.filterNode.Q.setValueAtTime(3, this.ctx.currentTime);
+    this.oscillator1 = this.ctx.createOscillator();
+    this.oscillator1.type = "triangle";
+    this.oscillator1.frequency.setValueAtTime(140, this.ctx.currentTime);
+    this.oscillator2 = this.ctx.createOscillator();
+    this.oscillator2.type = "sine";
+    this.oscillator2.frequency.setValueAtTime(280, this.ctx.currentTime);
+    const lfo = this.ctx.createOscillator();
+    const lfoGain = this.ctx.createGain();
+    lfo.frequency.setValueAtTime(2.4, this.ctx.currentTime);
+    lfoGain.gain.setValueAtTime(35, this.ctx.currentTime);
+    lfo.connect(lfoGain);
+    lfoGain.connect(this.oscillator1.frequency);
+    lfo.start();
+    const bufferSize = this.ctx.sampleRate * 2;
+    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = (Math.random() * 2 - 1) * 0.015;
+    }
+    this.noiseNode = this.ctx.createBufferSource();
+    this.noiseNode.buffer = noiseBuffer;
+    this.noiseNode.loop = true;
+    this.oscillator1.connect(this.filterNode);
+    this.oscillator2.connect(this.filterNode);
+    this.noiseNode.connect(this.filterNode);
+    this.filterNode.connect(this.gainNode);
+    this.gainNode.connect(this.analyser);
+    this.analyser.connect(this.ctx.destination);
+    this.oscillator1.start();
+    this.oscillator2.start();
+    this.noiseNode.start();
+    this.isPlaying = true;
+    this.startTime = this.ctx.currentTime - this.pausedAt;
+    this.timerInterval = setInterval(() => {
+      if (!this.ctx || !this.isPlaying) return;
+      const elapsed = (this.ctx.currentTime - this.startTime) * this.playbackRate;
+      const progress = Math.min(1, elapsed / this.durationSeconds);
+      if (this.onTimeUpdateCallback) {
+        this.onTimeUpdateCallback(elapsed, progress);
+      }
+      if (elapsed >= this.durationSeconds) {
+        this.stop();
+        if (this.onEndCallback) this.onEndCallback();
+      }
+    }, 150);
+  }
+  pause() {
+    if (!this.isPlaying || !this.ctx) return this.pausedAt;
+    this.pausedAt = (this.ctx.currentTime - this.startTime) * this.playbackRate;
+    this.stopAudioNodes();
+    this.isPlaying = false;
+    return this.pausedAt;
+  }
+  resume(onTimeUpdate, onEnd) {
+    if (this.currentStoryId) {
+      this.playStory(this.currentStoryId, this.durationSeconds, this.pausedAt, onTimeUpdate, onEnd);
+    }
+  }
+  seek(seconds) {
+    this.pausedAt = Math.max(0, Math.min(seconds, this.durationSeconds));
+    if (this.isPlaying && this.currentStoryId) {
+      this.playStory(this.currentStoryId, this.durationSeconds, this.pausedAt, this.onTimeUpdateCallback || void 0, this.onEndCallback || void 0);
+    }
+  }
+  setVolume(val) {
+    this.volume = Math.max(0, Math.min(1, val));
+    if (this.gainNode && this.ctx) {
+      this.gainNode.gain.setValueAtTime(this.volume * 0.25, this.ctx.currentTime);
+    }
+  }
+  setPlaybackRate(rate) {
+    this.playbackRate = rate;
+  }
+  getIsPlaying() {
+    return this.isPlaying;
+  }
+  getCurrentStoryId() {
+    return this.currentStoryId;
+  }
+  stopAudioNodes() {
+    if (this.timerInterval) {
+      clearInterval(this.timerInterval);
+      this.timerInterval = null;
+    }
+    try {
+      if (this.oscillator1) {
+        this.oscillator1.stop();
+        this.oscillator1.disconnect();
+      }
+      if (this.oscillator2) {
+        this.oscillator2.stop();
+        this.oscillator2.disconnect();
+      }
+      if (this.noiseNode) {
+        this.noiseNode.stop();
+        this.noiseNode.disconnect();
+      }
+    } catch {
+    }
+    this.oscillator1 = null;
+    this.oscillator2 = null;
+    this.noiseNode = null;
+    this.analyser = null;
+    this.gainNode = null;
+    this.filterNode = null;
+  }
+  stop() {
+    this.stopAudioNodes();
+    this.isPlaying = false;
+    this.currentStoryId = null;
+    this.pausedAt = 0;
+  }
+};
+var audioSynthesizer = new AudioSynthesizer();
+
+// src/components/Navbar.tsx
+import { Mic, Globe, Library, Sparkles, BarChart2 } from "lucide-react";
+import { jsx, jsxs } from "react/jsx-runtime";
+var Navbar = ({ currentView, onSelectView, storyCount }) => {
+  return /* @__PURE__ */ jsx("header", { className: "sticky top-0 z-40 bg-[#FAF7F2] border-b border-[#E5DFD5] px-4 lg:px-8 py-3.5 transition-colors", children: /* @__PURE__ */ jsxs("div", { className: "max-w-7xl mx-auto flex items-center justify-between gap-8", children: [
+    /* @__PURE__ */ jsxs(
+      "button",
+      {
+        onClick: () => onSelectView("map"),
+        className: "text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A3412] rounded",
+        children: [
+          /* @__PURE__ */ jsx("span", { className: "font-serif text-xl lg:text-2xl font-bold tracking-tight text-[#1C1917] group-hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0 block", children: "Bangladesh Oral History Archive" }),
+          /* @__PURE__ */ jsx("span", { className: "text-[11px] uppercase tracking-widest text-[#78716C] font-sans block", children: "\u09AC\u09BE\u0982\u09B2\u09BE\u09A6\u09C7\u09B6 \u09AE\u09CC\u0996\u09BF\u0995 \u0987\u09A4\u09BF\u09B9\u09BE\u09B8 \u09B8\u0982\u0997\u09CD\u09B0\u09B9\u09B6\u09BE\u09B2\u09BE" })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxs("nav", { className: "hidden md:flex items-center gap-7 text-sm font-medium text-[#57534E]", children: [
+      /* @__PURE__ */ jsxs(
+        "button",
+        {
+          onClick: () => onSelectView("map"),
+          className: `cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b-2 transition-colors flex items-center gap-1.5 ${currentView === "map" ? "border-[#9A3412] text-[#9A3412] font-semibold" : "border-transparent hover:text-[#1C1917] hover:border-[#D6CEBE]"}`,
+          children: [
+            /* @__PURE__ */ jsx(Globe, { className: "w-4 h-4" }),
+            /* @__PURE__ */ jsx("span", { children: "Archive Map" })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs(
+        "button",
+        {
+          onClick: () => onSelectView("directory"),
+          className: `cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b-2 transition-colors flex items-center gap-1.5 ${currentView === "directory" ? "border-[#9A3412] text-[#9A3412] font-semibold" : "border-transparent hover:text-[#1C1917] hover:border-[#D6CEBE]"}`,
+          children: [
+            /* @__PURE__ */ jsx(Library, { className: "w-4 h-4" }),
+            /* @__PURE__ */ jsx("span", { children: "Story Directory" }),
+            /* @__PURE__ */ jsxs("span", { className: "text-xs font-mono text-[#78716C] tabular-nums", children: [
+              "(",
+              storyCount,
+              ")"
+            ] })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs(
+        "button",
+        {
+          onClick: () => onSelectView("studio"),
+          className: `cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b-2 transition-colors flex items-center gap-1.5 ${currentView === "studio" ? "border-[#9A3412] text-[#9A3412] font-semibold" : "border-transparent hover:text-[#1C1917] hover:border-[#D6CEBE]"}`,
+          children: [
+            /* @__PURE__ */ jsx(Sparkles, { className: "w-4 h-4 text-[#9A3412]" }),
+            /* @__PURE__ */ jsx("span", { children: "AI Processing Studio" })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs(
+        "button",
+        {
+          onClick: () => onSelectView("analytics"),
+          className: `cursor-pointer whitespace-nowrap shrink-0 pb-1 border-b-2 transition-colors flex items-center gap-1.5 ${currentView === "analytics" ? "border-[#9A3412] text-[#9A3412] font-semibold" : "border-transparent hover:text-[#1C1917] hover:border-[#D6CEBE]"}`,
+          children: [
+            /* @__PURE__ */ jsx(BarChart2, { className: "w-4 h-4" }),
+            /* @__PURE__ */ jsx("span", { children: "Generational Analytics" })
+          ]
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsx("div", { className: "flex items-center gap-3 shrink-0", children: /* @__PURE__ */ jsxs(
+      "button",
+      {
+        onClick: () => onSelectView("studio"),
+        className: "cursor-pointer px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#9A3412] hover:bg-[#7C2D12] active:bg-[#68240D] rounded transition-colors whitespace-nowrap shrink-0 shadow-sm flex items-center gap-2",
+        children: [
+          /* @__PURE__ */ jsx(Mic, { className: "w-3.5 h-3.5" }),
+          /* @__PURE__ */ jsx("span", { children: "Record Testimony" })
+        ]
+      }
+    ) })
+  ] }) });
+};
+
+// src/components/Sidebar.tsx
+import {
+  MapPin,
+  BookOpen,
+  Mic as Mic2,
+  BarChart3,
+  Compass,
+  ScrollText
+} from "lucide-react";
+import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+var Sidebar = ({
+  currentView,
+  onSelectView,
+  selectedDistrict,
+  onSelectDistrict,
+  totalStories
+}) => {
+  return /* @__PURE__ */ jsxs2("aside", { className: "w-full lg:w-72 bg-[#F5EFEB] border-r border-[#E5DFD5] flex flex-col shrink-0 min-h-[calc(100vh-65px)] p-4 select-none", children: [
+    /* @__PURE__ */ jsxs2("div", { className: "space-y-1 mb-6", children: [
+      /* @__PURE__ */ jsx2("div", { className: "px-3 py-1.5 text-[11px] uppercase tracking-wider font-semibold text-[#78716C]", children: "Archive Modules" }),
+      /* @__PURE__ */ jsxs2(
+        "button",
+        {
+          onClick: () => onSelectView("map"),
+          className: `w-full cursor-pointer flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left ${currentView === "map" ? "bg-[#EAE2D8] text-[#1C1917] font-semibold shadow-xs" : "text-[#44403C] hover:bg-[#EFE9DE]"}`,
+          children: [
+            /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsx2(Compass, { className: `w-4 h-4 ${currentView === "map" ? "text-[#9A3412]" : "text-[#78716C]"}` }),
+              /* @__PURE__ */ jsx2("span", { children: "Archive Explorer & Map" })
+            ] }),
+            /* @__PURE__ */ jsx2("span", { className: "text-xs font-mono text-[#78716C] bg-[#FAF7F2] px-1.5 py-0.5 rounded border border-[#E5DFD5]", children: "OSM" })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs2(
+        "button",
+        {
+          onClick: () => onSelectView("directory"),
+          className: `w-full cursor-pointer flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left ${currentView === "directory" ? "bg-[#EAE2D8] text-[#1C1917] font-semibold shadow-xs" : "text-[#44403C] hover:bg-[#EFE9DE]"}`,
+          children: [
+            /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsx2(BookOpen, { className: `w-4 h-4 ${currentView === "directory" ? "text-[#9A3412]" : "text-[#78716C]"}` }),
+              /* @__PURE__ */ jsx2("span", { children: "Story & Media Directory" })
+            ] }),
+            /* @__PURE__ */ jsx2("span", { className: "text-xs font-mono text-[#78716C] bg-[#FAF7F2] px-1.5 py-0.5 rounded border border-[#E5DFD5] tabular-nums", children: totalStories })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs2(
+        "button",
+        {
+          onClick: () => onSelectView("studio"),
+          className: `w-full cursor-pointer flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left ${currentView === "studio" ? "bg-[#EAE2D8] text-[#1C1917] font-semibold shadow-xs" : "text-[#44403C] hover:bg-[#EFE9DE]"}`,
+          children: [
+            /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsx2(Mic2, { className: `w-4 h-4 ${currentView === "studio" ? "text-[#9A3412]" : "text-[#78716C]"}` }),
+              /* @__PURE__ */ jsx2("span", { children: "AI Processing Studio" })
+            ] }),
+            /* @__PURE__ */ jsx2("span", { className: "text-[10px] uppercase font-bold text-[#9A3412] bg-[#FFEDD5] px-1.5 py-0.5 rounded border border-[#FED7AA]", children: "Live AI" })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs2(
+        "button",
+        {
+          onClick: () => onSelectView("analytics"),
+          className: `w-full cursor-pointer flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left ${currentView === "analytics" ? "bg-[#EAE2D8] text-[#1C1917] font-semibold shadow-xs" : "text-[#44403C] hover:bg-[#EFE9DE]"}`,
+          children: [
+            /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsx2(BarChart3, { className: `w-4 h-4 ${currentView === "analytics" ? "text-[#9A3412]" : "text-[#78716C]"}` }),
+              /* @__PURE__ */ jsx2("span", { children: "Generational Analytics" })
+            ] }),
+            /* @__PURE__ */ jsx2("span", { className: "text-xs font-mono text-[#78716C] bg-[#FAF7F2] px-1.5 py-0.5 rounded border border-[#E5DFD5]", children: "NER" })
+          ]
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsxs2("div", { className: "pt-4 border-t border-[#E5DFD5] mb-6", children: [
+      /* @__PURE__ */ jsxs2("div", { className: "flex items-center justify-between px-3 mb-2", children: [
+        /* @__PURE__ */ jsx2("span", { className: "text-[11px] uppercase tracking-wider font-semibold text-[#78716C]", children: "Featured Districts" }),
+        /* @__PURE__ */ jsx2(
+          "button",
+          {
+            onClick: () => {
+              onSelectDistrict("all");
+              if (currentView !== "map") onSelectView("map");
+            },
+            className: "text-[11px] text-[#9A3412] hover:underline cursor-pointer font-medium",
+            children: "Show All"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsx2("div", { className: "space-y-1", children: DISTRICT_MAP_CONFIG.map((dist) => {
+        const isActive = selectedDistrict === dist.id;
+        return /* @__PURE__ */ jsxs2(
+          "button",
+          {
+            onClick: () => {
+              onSelectDistrict(dist.id);
+              if (currentView !== "map" && currentView !== "directory") {
+                onSelectView("map");
+              }
+            },
+            className: `w-full cursor-pointer flex items-center justify-between px-3 py-1.5 rounded text-xs transition-colors text-left ${isActive ? "bg-[#FAF7F2] text-[#9A3412] font-semibold border border-[#D6CEBE]" : "text-[#57534E] hover:bg-[#EFE9DE]"}`,
+            children: [
+              /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-2", children: [
+                /* @__PURE__ */ jsx2(MapPin, { className: `w-3.5 h-3.5 ${isActive ? "text-[#9A3412]" : "text-[#A8A29E]"}` }),
+                /* @__PURE__ */ jsx2("span", { children: dist.name }),
+                /* @__PURE__ */ jsxs2("span", { className: "text-[#A8A29E]", children: [
+                  "(",
+                  dist.bengaliName,
+                  ")"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxs2("span", { className: "font-mono text-[11px] text-[#78716C] tabular-nums", children: [
+                dist.storyCount,
+                " records"
+              ] })
+            ]
+          },
+          dist.id
+        );
+      }) })
+    ] }),
+    /* @__PURE__ */ jsx2("div", { className: "mt-auto pt-4 border-t border-[#E5DFD5]", children: /* @__PURE__ */ jsxs2("div", { className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] text-xs text-[#57534E]", children: [
+      /* @__PURE__ */ jsxs2("div", { className: "flex items-center gap-2 font-serif font-bold text-[#1C1917] mb-1", children: [
+        /* @__PURE__ */ jsx2(ScrollText, { className: "w-4 h-4 text-[#9A3412]" }),
+        /* @__PURE__ */ jsx2("span", { children: "Preservation Mission" })
+      ] }),
+      /* @__PURE__ */ jsx2("p", { className: "text-[12px] leading-relaxed text-[#78716C] mb-2", children: "Archiving endangered first-generation testimonies, rare deltaic dialects, and historic soundscapes across all 64 districts." }),
+      /* @__PURE__ */ jsxs2("div", { className: "text-[11px] text-[#A8A29E] flex items-center justify-between pt-1 border-t border-[#EFE9DE]", children: [
+        /* @__PURE__ */ jsx2("span", { children: "Vol. VII Catalog" }),
+        /* @__PURE__ */ jsx2("span", { children: "Est. 1971\u20132026" })
+      ] })
+    ] }) })
+  ] });
+};
+
+// src/components/MapView.tsx
+import { useEffect, useRef, useState } from "react";
+import L from "leaflet";
+import { Play, Pause, MapPin as MapPin2, ArrowRight, Sparkles as Sparkles3, Compass as Compass2 } from "lucide-react";
+import { Fragment, jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+var MapView = ({
+  stories,
+  selectedStoryId,
+  onSelectStory,
+  onOpenStoryDetail,
+  playingStoryId,
+  onPlayAudio,
+  onPauseAudio,
+  selectedDistrict,
+  onSelectDistrict
+}) => {
+  const mapContainerRef = useRef(null);
+  const mapInstanceRef = useRef(null);
+  const markersRef = useRef({});
+  const [mapLoaded, setMapLoaded] = useState(false);
+  useEffect(() => {
+    if (!mapContainerRef.current) return;
+    delete L.Icon.Default.prototype._getIconUrl;
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+      iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+      shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png"
+    });
+    const map = L.map(mapContainerRef.current, {
+      center: [23.8103, 90.4125],
+      zoom: 7,
+      minZoom: 6,
+      maxZoom: 16,
+      scrollWheelZoom: true,
+      zoomControl: true
+    });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Bangladesh Oral History Archive'
+    }).addTo(map);
+    mapInstanceRef.current = map;
+    setMapLoaded(true);
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      map.remove();
+      mapInstanceRef.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !mapLoaded) return;
+    Object.values(markersRef.current).forEach((marker) => marker.remove());
+    markersRef.current = {};
+    const createCustomIcon = (isSelected, districtName) => {
+      return L.divIcon({
+        className: "custom-archival-marker",
+        html: `
+          <div style="
+            position: relative;
+            transform: translate(-50%, -100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+          ">
+            <div style="
+              background-color: ${isSelected ? "#9A3412" : "#1C1917"};
+              color: #FAF7F2;
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              font-size: 11px;
+              font-weight: 600;
+              padding: 3px 8px;
+              border-radius: 4px;
+              border: 1.5px solid ${isSelected ? "#FFFFFF" : "#D6CEBE"};
+              box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+              white-space: nowrap;
+              letter-spacing: 0.02em;
+            ">
+              ${districtName}
+            </div>
+            <div style="
+              width: 12px;
+              height: 12px;
+              background-color: ${isSelected ? "#9A3412" : "#1C1917"};
+              transform: rotate(45deg);
+              margin-top: -6px;
+              border-right: 1.5px solid ${isSelected ? "#FFFFFF" : "#D6CEBE"};
+              border-bottom: 1.5px solid ${isSelected ? "#FFFFFF" : "#D6CEBE"};
+            "></div>
+            <div style="
+              width: 8px;
+              height: 4px;
+              background: rgba(0,0,0,0.3);
+              border-radius: 50%;
+              margin-top: 2px;
+            "></div>
+          </div>
+        `,
+        iconSize: [24, 24],
+        iconAnchor: [12, 24],
+        popupAnchor: [0, -32]
+      });
+    };
+    stories.forEach((story) => {
+      const isSelected = story.id === selectedStoryId;
+      const marker = L.marker(story.coordinates, {
+        icon: createCustomIcon(isSelected, story.district),
+        title: `${story.district}: ${story.title}`
+      });
+      const popupHtml = `
+        <div style="max-width: 260px; font-family: 'Plus Jakarta Sans', sans-serif;">
+          <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #9A3412; font-weight: 700; margin-bottom: 3px;">
+            ${story.district} \xB7 ${story.dialect}
+          </div>
+          <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; font-weight: 700; color: #1C1917; line-height: 1.25; margin-bottom: 4px;">
+            ${story.title}
+          </div>
+          <div style="font-size: 12px; color: #57534E; margin-bottom: 8px;">
+            Speaker: <strong>${story.speakerName}</strong> (Age ${story.speakerAge})
+          </div>
+          <div style="font-size: 11px; line-height: 1.4; color: #78716C; margin-bottom: 10px; font-style: italic;">
+            "${story.englishExcerpt.slice(0, 110)}..."
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center; border-top: 1px solid #E5DFD5; padding-top: 8px;">
+            <button id="popup-select-${story.id}" style="
+              flex: 1;
+              background-color: #9A3412;
+              color: #ffffff;
+              border: none;
+              border-radius: 4px;
+              padding: 5px 8px;
+              font-size: 11px;
+              font-weight: 600;
+              cursor: pointer;
+            ">
+              Highlight Story
+            </button>
+            <span style="font-size: 10px; font-family: monospace; color: #78716C;">
+              ${story.duration}
+            </span>
+          </div>
+        </div>
+      `;
+      marker.bindPopup(popupHtml);
+      marker.on("click", () => {
+        onSelectStory(story.id);
+      });
+      marker.on("popupopen", () => {
+        const btn = document.getElementById(`popup-select-${story.id}`);
+        if (btn) {
+          btn.onclick = () => {
+            onSelectStory(story.id);
+          };
+        }
+      });
+      marker.addTo(map);
+      markersRef.current[story.id] = marker;
+    });
+  }, [stories, selectedStoryId, mapLoaded, onSelectStory]);
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !selectedStoryId) return;
+    const story = stories.find((s) => s.id === selectedStoryId);
+    if (story) {
+      map.flyTo(story.coordinates, 10, {
+        duration: 1
+      });
+      const marker = markersRef.current[story.id];
+      if (marker && !marker.isPopupOpen()) {
+        marker.openPopup();
+      }
+    }
+  }, [selectedStoryId, stories]);
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    if (selectedDistrict === "all") {
+      map.flyTo([23.8103, 90.4125], 7, { duration: 1 });
+    } else {
+      const config = DISTRICT_MAP_CONFIG.find((d) => d.id === selectedDistrict);
+      if (config) {
+        map.flyTo(config.coords, 9, { duration: 1 });
+      }
+    }
+  }, [selectedDistrict]);
+  const activeStory = stories.find((s) => s.id === selectedStoryId) || stories[0];
+  return /* @__PURE__ */ jsxs3("div", { className: "flex flex-col lg:flex-row h-full min-h-[calc(100vh-65px)] bg-[#FAF7F2]", children: [
+    /* @__PURE__ */ jsxs3("div", { className: "flex-1 flex flex-col relative h-[520px] lg:h-auto border-b lg:border-b-0 lg:border-r border-[#E5DFD5]", children: [
+      /* @__PURE__ */ jsxs3("div", { className: "bg-[#FAF7F2] border-b border-[#E5DFD5] px-4 py-2.5 flex items-center justify-between gap-3 z-20 overflow-x-auto", children: [
+        /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-1.5 text-xs text-[#78716C] whitespace-nowrap shrink-0", children: [
+          /* @__PURE__ */ jsx3(Compass2, { className: "w-3.5 h-3.5 text-[#9A3412]" }),
+          /* @__PURE__ */ jsx3("span", { className: "font-semibold uppercase tracking-wider text-[11px]", children: "Bangladeshi Districts:" })
+        ] }),
+        /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-1.5 overflow-x-auto pb-0.5", children: [
+          /* @__PURE__ */ jsx3(
+            "button",
+            {
+              onClick: () => onSelectDistrict("all"),
+              className: `px-2.5 py-1 text-xs rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${selectedDistrict === "all" ? "bg-[#1C1917] text-white font-medium shadow-xs" : "bg-[#EFE9DE] text-[#57534E] hover:bg-[#E2DACB]"}`,
+              children: "All Bangladesh"
+            }
+          ),
+          DISTRICT_MAP_CONFIG.map((dist) => /* @__PURE__ */ jsxs3(
+            "button",
+            {
+              onClick: () => onSelectDistrict(dist.id),
+              className: `px-2.5 py-1 text-xs rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${selectedDistrict === dist.id ? "bg-[#9A3412] text-white font-medium shadow-xs" : "bg-[#EFE9DE] text-[#57534E] hover:bg-[#E2DACB]"}`,
+              children: [
+                dist.name,
+                " (",
+                dist.storyCount,
+                ")"
+              ]
+            },
+            dist.id
+          ))
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs3("div", { className: "flex-1 relative w-full h-full min-h-[440px]", children: [
+        /* @__PURE__ */ jsx3("div", { ref: mapContainerRef, className: "w-full h-full z-10" }),
+        /* @__PURE__ */ jsxs3("div", { className: "absolute bottom-4 left-4 z-20 bg-[#FAF7F2]/95 backdrop-blur-xs p-3 rounded-md border border-[#D6CEBE] shadow-md text-xs max-w-xs pointer-events-auto", children: [
+          /* @__PURE__ */ jsx3("div", { className: "font-serif font-bold text-[#1C1917] mb-1", children: "Field Recording Stations" }),
+          /* @__PURE__ */ jsx3("div", { className: "text-[11px] text-[#78716C] leading-snug mb-2", children: "Pins indicate verified geocoded recording stations across Bangladesh. Click any pin to inspect the oral history archive." }),
+          /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-3 text-[11px] text-[#57534E] border-t border-[#E5DFD5] pt-1.5", children: [
+            /* @__PURE__ */ jsxs3("span", { className: "flex items-center gap-1", children: [
+              /* @__PURE__ */ jsx3("span", { className: "w-2.5 h-2.5 bg-[#9A3412] rounded-xs inline-block" }),
+              "Active Pin"
+            ] }),
+            /* @__PURE__ */ jsxs3("span", { className: "flex items-center gap-1", children: [
+              /* @__PURE__ */ jsx3("span", { className: "w-2.5 h-2.5 bg-[#1C1917] rounded-xs inline-block" }),
+              "Station Marker"
+            ] })
+          ] })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs3("div", { className: "w-full lg:w-[460px] flex flex-col bg-[#F5EFEB] shrink-0 h-auto lg:h-[calc(100vh-65px)] overflow-y-auto", children: [
+      /* @__PURE__ */ jsxs3("div", { className: "p-4 border-b border-[#E5DFD5] bg-[#FAF7F2] sticky top-0 z-10", children: [
+        /* @__PURE__ */ jsxs3("div", { className: "flex items-center justify-between", children: [
+          /* @__PURE__ */ jsx3("div", { className: "text-xs uppercase tracking-widest text-[#9A3412] font-semibold", children: "Cartographic Linkage" }),
+          /* @__PURE__ */ jsxs3("span", { className: "text-xs text-[#78716C] font-mono", children: [
+            stories.length,
+            " Stations Online"
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx3("h2", { className: "font-serif text-xl font-bold text-[#1C1917] mt-0.5", children: activeStory ? activeStory.district : "Oral History Station" }),
+        /* @__PURE__ */ jsx3("div", { className: "text-xs text-[#78716C] mt-0.5", children: "Select pins on the map or click cards below to synchronize audio and transcripts." })
+      ] }),
+      activeStory && /* @__PURE__ */ jsx3("div", { className: "p-4 bg-[#FAF7F2] border-b border-[#E5DFD5]", children: /* @__PURE__ */ jsxs3("div", { className: "p-4 bg-[#FFFFFF] rounded-lg border border-[#D6CEBE] shadow-xs transition-all", children: [
+        /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2 text-xs text-[#78716C] mb-1.5 flex-wrap", children: [
+          /* @__PURE__ */ jsx3("span", { className: "font-semibold text-[#9A3412]", children: activeStory.district }),
+          /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: "\xB7" }),
+          /* @__PURE__ */ jsx3("span", { children: activeStory.dialect }),
+          /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: "\xB7" }),
+          /* @__PURE__ */ jsx3("span", { className: "font-mono", children: activeStory.duration })
+        ] }),
+        /* @__PURE__ */ jsx3("h3", { className: "font-serif text-lg font-bold text-[#1C1917] leading-snug mb-1", children: activeStory.title }),
+        /* @__PURE__ */ jsx3("div", { className: "text-xs font-serif text-[#78716C] mb-2 italic", children: activeStory.bengaliTitle }),
+        /* @__PURE__ */ jsxs3("div", { className: "text-xs text-[#57534E] mb-3", children: [
+          "Narrator: ",
+          /* @__PURE__ */ jsx3("span", { className: "font-semibold text-[#1C1917]", children: activeStory.speakerName }),
+          " (Age ",
+          activeStory.speakerAge,
+          ", b. ",
+          activeStory.speakerBirthYear,
+          ") \xB7 ",
+          activeStory.speakerRole
+        ] }),
+        /* @__PURE__ */ jsxs3("div", { className: "bg-[#FAF7F2] p-3 rounded border border-[#E5DFD5] text-xs leading-relaxed text-[#44403C] mb-3", children: [
+          /* @__PURE__ */ jsxs3("p", { className: "font-serif text-[#1C1917] italic mb-1.5", children: [
+            '"',
+            activeStory.englishExcerpt,
+            '"'
+          ] }),
+          /* @__PURE__ */ jsx3("p", { className: "text-[#78716C] text-[11px]", children: activeStory.bengaliExcerpt })
+        ] }),
+        /* @__PURE__ */ jsxs3("div", { className: "mb-3", children: [
+          /* @__PURE__ */ jsxs3("div", { className: "text-[11px] uppercase tracking-wider text-[#78716C] font-semibold mb-1.5 flex items-center gap-1", children: [
+            /* @__PURE__ */ jsx3(Sparkles3, { className: "w-3 h-3 text-[#9A3412]" }),
+            /* @__PURE__ */ jsx3("span", { children: "AI Extracted Entities" })
+          ] }),
+          /* @__PURE__ */ jsx3("div", { className: "flex flex-wrap gap-1.5", children: activeStory.entities.slice(0, 4).map((ent, idx) => /* @__PURE__ */ jsxs3(
+            "span",
+            {
+              className: "text-[11px] font-medium bg-[#F5EFEB] text-[#44403C] px-2 py-0.5 rounded border border-[#E5DFD5]",
+              title: `${ent.category}: ${ent.context || ""}`,
+              children: [
+                /* @__PURE__ */ jsxs3("strong", { className: "text-[#9A3412]", children: [
+                  ent.category[0],
+                  ":"
+                ] }),
+                " ",
+                ent.name
+              ]
+            },
+            idx
+          )) })
+        ] }),
+        /* @__PURE__ */ jsxs3("div", { className: "flex items-center justify-between gap-3 pt-3 border-t border-[#E5DFD5]", children: [
+          /* @__PURE__ */ jsx3(
+            "button",
+            {
+              onClick: () => {
+                if (playingStoryId === activeStory.id) {
+                  onPauseAudio();
+                } else {
+                  onPlayAudio(activeStory);
+                }
+              },
+              className: "cursor-pointer px-3.5 py-1.5 bg-[#9A3412] hover:bg-[#7C2D12] text-white rounded text-xs font-semibold flex items-center gap-2 transition-colors shadow-xs",
+              children: playingStoryId === activeStory.id ? /* @__PURE__ */ jsxs3(Fragment, { children: [
+                /* @__PURE__ */ jsx3(Pause, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ jsx3("span", { children: "Pause Audio" })
+              ] }) : /* @__PURE__ */ jsxs3(Fragment, { children: [
+                /* @__PURE__ */ jsx3(Play, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ jsx3("span", { children: "Listen to Testimony" })
+              ] })
+            }
+          ),
+          /* @__PURE__ */ jsxs3(
+            "button",
+            {
+              onClick: () => onOpenStoryDetail(activeStory),
+              className: "cursor-pointer text-xs font-medium text-[#1C1917] hover:text-[#9A3412] transition-colors flex items-center gap-1",
+              children: [
+                /* @__PURE__ */ jsx3("span", { children: "Full Transcript" }),
+                /* @__PURE__ */ jsx3(ArrowRight, { className: "w-3.5 h-3.5" })
+              ]
+            }
+          )
+        ] })
+      ] }) }),
+      /* @__PURE__ */ jsxs3("div", { className: "p-4 space-y-3", children: [
+        /* @__PURE__ */ jsxs3("div", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C]", children: [
+          "All Geocoded Testimonies (",
+          stories.length,
+          ")"
+        ] }),
+        stories.map((story) => {
+          const isSelected = story.id === activeStory?.id;
+          return /* @__PURE__ */ jsxs3(
+            "div",
+            {
+              onClick: () => onSelectStory(story.id),
+              className: `p-3 rounded-lg border transition-all cursor-pointer ${isSelected ? "bg-[#FAF7F2] border-[#9A3412] shadow-xs ring-1 ring-[#9A3412]" : "bg-[#FFFFFF] border-[#E5DFD5] hover:border-[#D6CEBE]"}`,
+              children: [
+                /* @__PURE__ */ jsxs3("div", { className: "flex items-start justify-between gap-2 mb-1", children: [
+                  /* @__PURE__ */ jsxs3("div", { className: "text-xs font-semibold text-[#9A3412] flex items-center gap-1", children: [
+                    /* @__PURE__ */ jsx3(MapPin2, { className: "w-3 h-3" }),
+                    /* @__PURE__ */ jsx3("span", { children: story.district }),
+                    /* @__PURE__ */ jsxs3("span", { className: "text-[#78716C] font-normal", children: [
+                      "\xB7 ",
+                      story.dialect
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsx3("span", { className: "text-[11px] font-mono text-[#78716C] tabular-nums", children: story.duration })
+                ] }),
+                /* @__PURE__ */ jsx3("div", { className: "font-serif font-bold text-sm text-[#1C1917] leading-snug line-clamp-1", children: story.title }),
+                /* @__PURE__ */ jsxs3("div", { className: "text-xs text-[#57534E] mt-0.5 line-clamp-1", children: [
+                  "Speaker: ",
+                  story.speakerName,
+                  " \xB7 ",
+                  story.era
+                ] }),
+                /* @__PURE__ */ jsxs3("div", { className: "mt-2 flex items-center justify-between text-[11px] text-[#78716C]", children: [
+                  /* @__PURE__ */ jsx3("span", { children: story.accessionNumber }),
+                  /* @__PURE__ */ jsx3("span", { className: "text-[#9A3412] font-medium hover:underline", children: isSelected ? "Selected Pin" : "Show on Map" })
+                ] })
+              ]
+            },
+            story.id
+          );
+        })
+      ] })
+    ] })
+  ] });
+};
+
+// src/components/DirectoryView.tsx
+import { useState as useState2, useMemo } from "react";
+import {
+  Search,
+  Play as Play2,
+  Pause as Pause2,
+  MapPin as MapPin3,
+  Sparkles as Sparkles4,
+  ChevronRight
+} from "lucide-react";
+import { Fragment as Fragment2, jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+var DirectoryView = ({
+  stories,
+  onOpenStoryDetail,
+  playingStoryId,
+  onPlayAudio,
+  onPauseAudio,
+  selectedDistrict,
+  onSelectDistrict,
+  onSelectStoryForMap
+}) => {
+  const [searchQuery, setSearchQuery] = useState2("");
+  const [selectedPeriod, setSelectedPeriod] = useState2("all");
+  const [selectedDialect, setSelectedDialect] = useState2("all");
+  const filteredStories = useMemo(() => {
+    return stories.filter((story) => {
+      if (selectedDistrict !== "all" && story.districtId !== selectedDistrict) {
+        return false;
+      }
+      if (selectedPeriod !== "all" && story.historicalPeriod !== selectedPeriod) {
+        return false;
+      }
+      if (selectedDialect !== "all" && !story.dialect.toLowerCase().includes(selectedDialect.toLowerCase())) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase();
+        const matchTitle = story.title.toLowerCase().includes(query) || story.bengaliTitle.includes(query);
+        const matchSpeaker = story.speakerName.toLowerCase().includes(query);
+        const matchSummary = story.summary.toLowerCase().includes(query);
+        const matchDistrict = story.district.toLowerCase().includes(query);
+        const matchEntities = story.entities.some((e) => e.name.toLowerCase().includes(query));
+        const matchTags = story.tags.some((t) => t.toLowerCase().includes(query));
+        return matchTitle || matchSpeaker || matchSummary || matchDistrict || matchEntities || matchTags;
+      }
+      return true;
+    });
+  }, [stories, selectedDistrict, selectedPeriod, selectedDialect, searchQuery]);
+  return /* @__PURE__ */ jsx4("div", { className: "flex-1 bg-[#FAF7F2] p-4 lg:p-8 overflow-y-auto", children: /* @__PURE__ */ jsxs4("div", { className: "max-w-7xl mx-auto space-y-6", children: [
+    /* @__PURE__ */ jsx4("div", { className: "border-b border-[#E5DFD5] pb-5", children: /* @__PURE__ */ jsxs4("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4", children: [
+      /* @__PURE__ */ jsxs4("div", { children: [
+        /* @__PURE__ */ jsx4("div", { className: "text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-1", children: "National Oral History Repository" }),
+        /* @__PURE__ */ jsx4("h1", { className: "font-serif text-3xl lg:text-4xl font-bold text-[#1C1917] tracking-tight", children: "Story & Media Directory" }),
+        /* @__PURE__ */ jsx4("p", { className: "text-sm text-[#78716C] max-w-2xl mt-1.5 leading-relaxed", children: "Primary audio recordings, annotated transcripts, regional dialects, and AI-extracted entity knowledge graphs across Bangladesh." })
+      ] }),
+      /* @__PURE__ */ jsx4("div", { className: "flex items-center gap-3 shrink-0", children: /* @__PURE__ */ jsxs4("span", { className: "text-xs font-mono text-[#78716C] bg-[#F5EFEB] px-3 py-1.5 rounded border border-[#E5DFD5] tabular-nums", children: [
+        "Displaying ",
+        filteredStories.length,
+        " of ",
+        stories.length,
+        " Field Records"
+      ] }) })
+    ] }) }),
+    /* @__PURE__ */ jsxs4("div", { className: "bg-[#FFFFFF] p-4 rounded-xl border border-[#E5DFD5] shadow-xs space-y-3", children: [
+      /* @__PURE__ */ jsxs4("div", { className: "relative", children: [
+        /* @__PURE__ */ jsx4(Search, { className: "w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2" }),
+        /* @__PURE__ */ jsx4(
+          "input",
+          {
+            type: "text",
+            value: searchQuery,
+            onChange: (e) => setSearchQuery(e.target.value),
+            placeholder: "Search by speaker, district, 1971 battle, dialect, conch shell artisan, or keywords...",
+            className: "w-full bg-[#FAF7F2] border border-[#D6CEBE] rounded-lg pl-10 pr-4 py-2 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:outline-none focus:ring-2 focus:ring-[#9A3412]"
+          }
+        ),
+        searchQuery && /* @__PURE__ */ jsx4(
+          "button",
+          {
+            onClick: () => setSearchQuery(""),
+            className: "absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#78716C] hover:text-[#1C1917]",
+            children: "Clear"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsxs4("div", { className: "flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#F5EFEB]", children: [
+        /* @__PURE__ */ jsxs4("div", { className: "flex items-center gap-1.5 flex-wrap", children: [
+          /* @__PURE__ */ jsx4("span", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C] mr-1", children: "Period:" }),
+          [
+            { id: "all", label: "All Eras" },
+            { id: "Liberation War (1971)", label: "1971 Liberation War" },
+            { id: "Language Movement (1952)", label: "1952 Language" },
+            { id: "Mass Uprising (1969)", label: "1969 Uprising" },
+            { id: "Agrarian & Riverine Heritage", label: "Riverine Culture" }
+          ].map((period) => /* @__PURE__ */ jsx4(
+            "button",
+            {
+              onClick: () => setSelectedPeriod(period.id),
+              className: `cursor-pointer px-2.5 py-1 text-xs rounded transition-colors whitespace-nowrap shrink-0 ${selectedPeriod === period.id ? "bg-[#1C1917] text-white font-medium shadow-xs" : "bg-[#F5EFEB] text-[#57534E] hover:bg-[#EAE2D8]"}`,
+              children: period.label
+            },
+            period.id
+          ))
+        ] }),
+        /* @__PURE__ */ jsxs4("div", { className: "flex items-center gap-2", children: [
+          /* @__PURE__ */ jsx4("span", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C]", children: "Dialect:" }),
+          /* @__PURE__ */ jsxs4(
+            "select",
+            {
+              value: selectedDialect,
+              onChange: (e) => setSelectedDialect(e.target.value),
+              className: "cursor-pointer bg-[#FAF7F2] border border-[#D6CEBE] text-xs text-[#1C1917] px-2.5 py-1.5 rounded focus:outline-none focus:ring-1 focus:ring-[#9A3412]",
+              children: [
+                /* @__PURE__ */ jsx4("option", { value: "all", children: "All Regional Dialects" }),
+                /* @__PURE__ */ jsx4("option", { value: "Chatgaya", children: "Chatgaya (\u099A\u09BE\u0981\u099F\u0997\u09BE\u0981\u0987\u09AF\u09BC\u09BE)" }),
+                /* @__PURE__ */ jsx4("option", { value: "Dhakaiya", children: "Puran Dhakaiya (\u09AA\u09C1\u09B0\u09BE\u09A8 \u09A2\u09BE\u0995\u09BE)" }),
+                /* @__PURE__ */ jsx4("option", { value: "Sylheti", children: "Sylheti (\u09B8\u09BF\u09B2\u09C7\u099F\u09BF)" }),
+                /* @__PURE__ */ jsx4("option", { value: "Barishali", children: "Barishali (\u09AC\u09B0\u09BF\u09B6\u09BE\u0987\u09B2\u09CD\u09B2\u09BE)" }),
+                /* @__PURE__ */ jsx4("option", { value: "Varendra", children: "Varendra (\u09AC\u09B0\u09C7\u09A8\u09CD\u09A6\u09CD\u09B0\u09C0)" }),
+                /* @__PURE__ */ jsx4("option", { value: "Coastal", children: "Southern Coastal (\u0996\u09C1\u09B2\u09A8\u09BE)" })
+              ]
+            }
+          )
+        ] })
+      ] })
+    ] }),
+    filteredStories.length === 0 ? /* @__PURE__ */ jsxs4("div", { className: "bg-[#FFFFFF] p-12 text-center rounded-xl border border-[#E5DFD5]", children: [
+      /* @__PURE__ */ jsx4("div", { className: "font-serif text-xl font-bold text-[#1C1917] mb-1", children: "No matching archival records found" }),
+      /* @__PURE__ */ jsx4("p", { className: "text-sm text-[#78716C] mb-4", children: "Try adjusting your search criteria or resetting the regional filters." }),
+      /* @__PURE__ */ jsx4(
+        "button",
+        {
+          onClick: () => {
+            setSearchQuery("");
+            setSelectedPeriod("all");
+            setSelectedDialect("all");
+            onSelectDistrict("all");
+          },
+          className: "px-4 py-2 bg-[#9A3412] text-white text-xs font-semibold rounded hover:bg-[#7C2D12] transition-colors",
+          children: "Reset All Filters"
+        }
+      )
+    ] }) : /* @__PURE__ */ jsx4("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6", children: filteredStories.map((story) => {
+      const isPlaying = playingStoryId === story.id;
+      return /* @__PURE__ */ jsxs4(
+        "div",
+        {
+          className: "bg-[#FFFFFF] rounded-xl border border-[#E5DFD5] hover:border-[#D6CEBE] p-5 shadow-xs flex flex-col justify-between transition-all hover:shadow-sm group",
+          children: [
+            /* @__PURE__ */ jsxs4("div", { children: [
+              /* @__PURE__ */ jsxs4("div", { className: "flex items-center justify-between text-xs text-[#78716C] mb-2", children: [
+                /* @__PURE__ */ jsxs4("div", { className: "flex items-center gap-1.5 font-medium text-[#9A3412]", children: [
+                  /* @__PURE__ */ jsx4(MapPin3, { className: "w-3.5 h-3.5" }),
+                  /* @__PURE__ */ jsx4("span", { children: story.district })
+                ] }),
+                /* @__PURE__ */ jsx4("span", { className: "font-mono text-[11px]", children: story.accessionNumber })
+              ] }),
+              /* @__PURE__ */ jsx4("h3", { className: "font-serif text-xl font-bold text-[#1C1917] group-hover:text-[#9A3412] transition-colors leading-snug mb-1", children: story.title }),
+              /* @__PURE__ */ jsx4("div", { className: "text-xs font-serif text-[#78716C] mb-2 italic", children: story.bengaliTitle }),
+              /* @__PURE__ */ jsxs4("div", { className: "flex items-center gap-2 text-xs text-[#57534E] mb-3 flex-wrap", children: [
+                /* @__PURE__ */ jsx4("span", { className: "font-semibold text-[#1C1917]", children: story.speakerName }),
+                /* @__PURE__ */ jsx4("span", { "aria-hidden": "true", children: "\xB7" }),
+                /* @__PURE__ */ jsxs4("span", { children: [
+                  "Age ",
+                  story.speakerAge
+                ] }),
+                /* @__PURE__ */ jsx4("span", { "aria-hidden": "true", children: "\xB7" }),
+                /* @__PURE__ */ jsx4("span", { className: "text-[#9A3412] font-medium", children: story.dialect }),
+                /* @__PURE__ */ jsx4("span", { "aria-hidden": "true", children: "\xB7" }),
+                /* @__PURE__ */ jsx4("span", { className: "font-mono tabular-nums", children: story.duration })
+              ] }),
+              /* @__PURE__ */ jsxs4("p", { className: "text-xs text-[#57534E] leading-relaxed mb-4 line-clamp-3 bg-[#FAF7F2] p-2.5 rounded border border-[#F5EFEB]", children: [
+                '"',
+                story.englishExcerpt,
+                '"'
+              ] }),
+              /* @__PURE__ */ jsxs4("div", { className: "mb-4", children: [
+                /* @__PURE__ */ jsxs4("div", { className: "flex items-center justify-between text-[10px] text-[#78716C] uppercase tracking-wider font-mono mb-1", children: [
+                  /* @__PURE__ */ jsx4("span", { children: "Acoustic Waveform" }),
+                  /* @__PURE__ */ jsxs4("span", { className: "tabular-nums", children: [
+                    "Recorded ",
+                    story.recordingYear
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsx4("div", { className: "h-7 bg-[#F5EFEB] rounded flex items-center gap-0.5 px-2 overflow-hidden border border-[#E5DFD5]", children: story.audioWaveformData.map((height, i) => /* @__PURE__ */ jsx4(
+                  "div",
+                  {
+                    className: `flex-1 rounded-xs transition-all ${isPlaying ? "bg-[#9A3412] animate-pulse" : "bg-[#D6CEBE] group-hover:bg-[#A8A29E]"}`,
+                    style: { height: `${Math.max(15, height)}%` }
+                  },
+                  i
+                )) })
+              ] }),
+              /* @__PURE__ */ jsxs4("div", { className: "space-y-1.5 mb-4", children: [
+                /* @__PURE__ */ jsxs4("div", { className: "text-[10px] uppercase tracking-wider font-semibold text-[#78716C] flex items-center gap-1", children: [
+                  /* @__PURE__ */ jsx4(Sparkles4, { className: "w-3 h-3 text-[#9A3412]" }),
+                  /* @__PURE__ */ jsx4("span", { children: "AI Identified Entities" })
+                ] }),
+                /* @__PURE__ */ jsxs4("div", { className: "flex flex-wrap gap-1.5", children: [
+                  story.entities.slice(0, 3).map((ent, idx) => /* @__PURE__ */ jsxs4(
+                    "span",
+                    {
+                      className: "text-[11px] bg-[#FAF7F2] text-[#44403C] px-2 py-0.5 rounded border border-[#E5DFD5]",
+                      children: [
+                        /* @__PURE__ */ jsxs4("span", { className: "text-[#78716C] mr-1", children: [
+                          ent.category,
+                          ":"
+                        ] }),
+                        /* @__PURE__ */ jsx4("span", { className: "font-medium text-[#1C1917]", children: ent.name })
+                      ]
+                    },
+                    idx
+                  )),
+                  story.entities.length > 3 && /* @__PURE__ */ jsxs4("span", { className: "text-[10px] text-[#78716C] self-center", children: [
+                    "+",
+                    story.entities.length - 3,
+                    " more"
+                  ] })
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxs4("div", { className: "pt-3 border-t border-[#E5DFD5] flex items-center justify-between gap-2", children: [
+              /* @__PURE__ */ jsxs4("div", { className: "flex items-center gap-2", children: [
+                /* @__PURE__ */ jsx4(
+                  "button",
+                  {
+                    onClick: () => {
+                      if (isPlaying) {
+                        onPauseAudio();
+                      } else {
+                        onPlayAudio(story);
+                      }
+                    },
+                    className: `cursor-pointer px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs ${isPlaying ? "bg-[#1C1917] text-white" : "bg-[#9A3412] hover:bg-[#7C2D12] text-white"}`,
+                    children: isPlaying ? /* @__PURE__ */ jsxs4(Fragment2, { children: [
+                      /* @__PURE__ */ jsx4(Pause2, { className: "w-3.5 h-3.5" }),
+                      /* @__PURE__ */ jsx4("span", { children: "Pause" })
+                    ] }) : /* @__PURE__ */ jsxs4(Fragment2, { children: [
+                      /* @__PURE__ */ jsx4(Play2, { className: "w-3.5 h-3.5" }),
+                      /* @__PURE__ */ jsx4("span", { children: "Play Audio" })
+                    ] })
+                  }
+                ),
+                /* @__PURE__ */ jsx4(
+                  "button",
+                  {
+                    onClick: () => onSelectStoryForMap(story.id),
+                    className: "cursor-pointer text-xs font-medium text-[#57534E] hover:text-[#9A3412] p-1.5 rounded hover:bg-[#FAF7F2] transition-colors",
+                    title: "Locate on Map",
+                    children: /* @__PURE__ */ jsx4(MapPin3, { className: "w-4 h-4" })
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ jsxs4(
+                "button",
+                {
+                  onClick: () => onOpenStoryDetail(story),
+                  className: "cursor-pointer text-xs font-medium text-[#1C1917] hover:text-[#9A3412] transition-colors flex items-center gap-1",
+                  children: [
+                    /* @__PURE__ */ jsx4("span", { children: "Read Story" }),
+                    /* @__PURE__ */ jsx4(ChevronRight, { className: "w-3.5 h-3.5" })
+                  ]
+                }
+              )
+            ] })
+          ]
+        },
+        story.id
+      );
+    }) })
+  ] }) });
+};
+
+// src/components/StudioView.tsx
+import { useState as useState3, useEffect as useEffect2, useRef as useRef2 } from "react";
+import {
+  Mic as Mic3,
+  Square,
+  Sparkles as Sparkles5,
+  CheckCircle2,
+  RefreshCw,
+  Save,
+  MapPin as MapPin4,
+  Calendar,
+  Languages,
+  Tag as Tag2,
+  ArrowRight as ArrowRight2
+} from "lucide-react";
+import { Fragment as Fragment3, jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+var StudioView = ({ onSaveNewStory, onNavigateToMap }) => {
+  const [selectedPresetId, setSelectedPresetId] = useState3("preset-1");
+  const [isRecording, setIsRecording] = useState3(false);
+  const [recordingSeconds, setRecordingSeconds] = useState3(0);
+  const [isRecorded, setIsRecorded] = useState3(true);
+  const [isProcessing, setIsProcessing] = useState3(false);
+  const [processingStep, setProcessingStep] = useState3(0);
+  const [hasCompletedAnalysis, setHasCompletedAnalysis] = useState3(true);
+  const [savedStoryId, setSavedStoryId] = useState3(null);
+  const [isPlayingStudioAudio, setIsPlayingStudioAudio] = useState3(false);
+  const canvasRef = useRef2(null);
+  const animationFrameRef = useRef2(null);
+  const activePreset = STUDIO_SAMPLE_PRESETS.find((p) => p.id === selectedPresetId) || STUDIO_SAMPLE_PRESETS[0];
+  useEffect2(() => {
+    let interval = null;
+    if (isRecording) {
+      interval = setInterval(() => {
+        setRecordingSeconds((prev) => prev + 1);
+      }, 1e3);
+    }
+    return () => clearInterval(interval);
+  }, [isRecording]);
+  useEffect2(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let phase = 0;
+    const render = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const width = canvas.width;
+      const height = canvas.height;
+      const centerY = height / 2;
+      ctx.strokeStyle = "rgba(214, 206, 190, 0.4)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, centerY);
+      ctx.lineTo(width, centerY);
+      ctx.stroke();
+      const numBars = 48;
+      const barWidth = width / numBars - 2;
+      for (let i = 0; i < numBars; i++) {
+        const x = i * (barWidth + 2);
+        let amplitude = 6;
+        if (isRecording) {
+          amplitude = Math.sin(phase + i * 0.3) * 22 + Math.cos(phase * 1.5 + i * 0.15) * 16 + 28;
+        } else if (isPlayingStudioAudio) {
+          amplitude = Math.abs(Math.sin(phase * 1.2 + i * 0.4)) * 32 + 10;
+        } else if (isRecorded) {
+          amplitude = Math.abs(Math.sin(i * 0.25)) * 24 + 8;
+        }
+        const barHeight = Math.min(height - 10, Math.max(4, amplitude));
+        const y = centerY - barHeight / 2;
+        ctx.fillStyle = isRecording ? "#DC2626" : isPlayingStudioAudio ? "#9A3412" : "#B4A89A";
+        ctx.fillRect(x, y, barWidth, barHeight);
+      }
+      phase += 0.12;
+      animationFrameRef.current = requestAnimationFrame(render);
+    };
+    render();
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, [isRecording, isPlayingStudioAudio, isRecorded]);
+  const handleSelectPreset = (presetId) => {
+    setSelectedPresetId(presetId);
+    setIsRecording(false);
+    setIsRecorded(true);
+    setHasCompletedAnalysis(true);
+    setProcessingStep(4);
+    setSavedStoryId(null);
+  };
+  const handleToggleRecording = () => {
+    if (isRecording) {
+      setIsRecording(false);
+      setIsRecorded(true);
+      setHasCompletedAnalysis(false);
+    } else {
+      setIsRecording(true);
+      setIsRecorded(false);
+      setRecordingSeconds(0);
+      setHasCompletedAnalysis(false);
+      setProcessingStep(0);
+      setSavedStoryId(null);
+    }
+  };
+  const handleRunAiProcessing = () => {
+    setIsProcessing(true);
+    setProcessingStep(1);
+    setHasCompletedAnalysis(false);
+    setTimeout(() => {
+      setProcessingStep(2);
+      setTimeout(() => {
+        setProcessingStep(3);
+        setTimeout(() => {
+          setProcessingStep(4);
+          setIsProcessing(false);
+          setHasCompletedAnalysis(true);
+        }, 800);
+      }, 800);
+    }, 700);
+  };
+  const handleSaveToArchive = () => {
+    const districtLookup = {
+      "Barishal": { id: "barishal", coords: [22.701, 90.3535] },
+      "Dhaka": { id: "dhaka", coords: [23.7104, 90.4074] },
+      "Sylhet": { id: "sylhet", coords: [24.8949, 91.8687] },
+      "Chattogram": { id: "chattogram", coords: [22.3569, 91.7832] }
+    };
+    const targetDistrict = districtLookup[activePreset.district] || { id: "dhaka", coords: [23.7104, 90.4074] };
+    const newId = `bha-custom-${Date.now().toString().slice(-4)}`;
+    const newStory = {
+      id: newId,
+      accessionNumber: `BHA.REC.${(/* @__PURE__ */ new Date()).getFullYear()}.${Math.floor(Math.random() * 800 + 100)}`,
+      title: activePreset.title,
+      bengaliTitle: activePreset.title,
+      speakerName: activePreset.speakerName,
+      speakerAge: 82,
+      speakerBirthYear: 1942,
+      speakerRole: "Field Informant & Eyewitness",
+      district: activePreset.district,
+      districtId: targetDistrict.id,
+      coordinates: targetDistrict.coords,
+      locationDetail: `${activePreset.district} Oral History Station`,
+      dialect: activePreset.dialect,
+      dialectCode: targetDistrict.id.slice(0, 3),
+      era: activePreset.era,
+      historicalPeriod: activePreset.era.includes("1971") ? "Liberation War (1971)" : "Agrarian & Riverine Heritage",
+      recordingYear: 2026,
+      duration: activePreset.audioDuration,
+      durationSeconds: 48,
+      summary: activePreset.transcriptEn.slice(0, 200) + "...",
+      bengaliExcerpt: activePreset.transcriptBn.slice(0, 120) + "...",
+      englishExcerpt: activePreset.transcriptEn.slice(0, 140) + "...",
+      fullTranscriptEn: activePreset.transcriptEn,
+      fullTranscriptBn: activePreset.transcriptBn,
+      entities: activePreset.entities,
+      audioWaveformData: [25, 45, 65, 85, 95, 75, 55, 65, 80, 90, 75, 60, 70, 85, 90, 70, 50, 60, 75, 85, 65, 45, 55, 70, 80, 60, 45, 30],
+      provenance: "Generated & processed in the AI Oral Recorder & Processing Studio.",
+      interviewer: "AI Archival Intake Engine",
+      tags: [activePreset.district, activePreset.dialect, activePreset.era, "AI Processed"]
+    };
+    onSaveNewStory(newStory);
+    setSavedStoryId(newId);
+  };
+  const formatTimer = (secs) => {
+    const mins = Math.floor(secs / 60);
+    const remaining = secs % 60;
+    return `${mins.toString().padStart(2, "0")}:${remaining.toString().padStart(2, "0")}`;
+  };
+  return /* @__PURE__ */ jsx5("div", { className: "flex-1 bg-[#FAF7F2] p-4 lg:p-8 overflow-y-auto", children: /* @__PURE__ */ jsxs5("div", { className: "max-w-6xl mx-auto space-y-6", children: [
+    /* @__PURE__ */ jsx5("div", { className: "border-b border-[#E5DFD5] pb-5", children: /* @__PURE__ */ jsxs5("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4", children: [
+      /* @__PURE__ */ jsxs5("div", { children: [
+        /* @__PURE__ */ jsxs5("div", { className: "text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-1 flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsx5(Sparkles5, { className: "w-3.5 h-3.5" }),
+          /* @__PURE__ */ jsx5("span", { children: "Field Documentation Engine" })
+        ] }),
+        /* @__PURE__ */ jsx5("h1", { className: "font-serif text-3xl lg:text-4xl font-bold text-[#1C1917] tracking-tight", children: "AI Oral Recorder & Processing Studio" }),
+        /* @__PURE__ */ jsx5("p", { className: "text-sm text-[#78716C] max-w-2xl mt-1.5 leading-relaxed", children: "Ingest oral audio streams, generate real-time Bengali speech-to-text, detect regional deltaic dialects, and extract historical entities." })
+      ] }),
+      /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsx5("span", { className: "text-xs text-[#57534E] font-medium", children: "Archival Preset:" }),
+        /* @__PURE__ */ jsx5(
+          "select",
+          {
+            value: selectedPresetId,
+            onChange: (e) => handleSelectPreset(e.target.value),
+            className: "bg-[#FFFFFF] border border-[#D6CEBE] text-xs text-[#1C1917] px-3 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#9A3412]",
+            children: STUDIO_SAMPLE_PRESETS.map((preset) => /* @__PURE__ */ jsx5("option", { value: preset.id, children: preset.title }, preset.id))
+          }
+        )
+      ] })
+    ] }) }),
+    /* @__PURE__ */ jsxs5("div", { className: "bg-[#FFFFFF] rounded-xl border border-[#E5DFD5] p-6 shadow-xs space-y-6", children: [
+      /* @__PURE__ */ jsxs5("div", { className: "flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F5EFEB] pb-4", children: [
+        /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsx5("h2", { className: "font-serif text-xl font-bold text-[#1C1917]", children: "Acoustic Ingestion & Waveform Monitor" }),
+          /* @__PURE__ */ jsxs5("div", { className: "text-xs text-[#78716C] mt-0.5", children: [
+            "Field Microphone: ",
+            /* @__PURE__ */ jsx5("span", { className: "font-mono text-[#1C1917]", children: "Omni-Cardioid 48kHz / 24-bit" }),
+            " \xB7 Sample: ",
+            /* @__PURE__ */ jsx5("span", { className: "text-[#9A3412] font-medium", children: activePreset.speakerName })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-3", children: [
+          /* @__PURE__ */ jsx5("div", { className: "font-mono text-sm px-3 py-1 bg-[#FAF7F2] rounded border border-[#E5DFD5] text-[#1C1917] tabular-nums", children: isRecording ? formatTimer(recordingSeconds) : activePreset.audioDuration }),
+          /* @__PURE__ */ jsx5(
+            "button",
+            {
+              onClick: handleToggleRecording,
+              className: `cursor-pointer px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all shadow-xs ${isRecording ? "bg-[#DC2626] text-white animate-pulse" : "bg-[#9A3412] hover:bg-[#7C2D12] text-white"}`,
+              children: isRecording ? /* @__PURE__ */ jsxs5(Fragment3, { children: [
+                /* @__PURE__ */ jsx5(Square, { className: "w-3.5 h-3.5 fill-current" }),
+                /* @__PURE__ */ jsx5("span", { children: "Stop Recording" })
+              ] }) : /* @__PURE__ */ jsxs5(Fragment3, { children: [
+                /* @__PURE__ */ jsx5(Mic3, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ jsx5("span", { children: "Simulate Live Mic" })
+              ] })
+            }
+          )
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs5("div", { className: "relative bg-[#FAF7F2] rounded-lg border border-[#D6CEBE] p-3 overflow-hidden", children: [
+        /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between text-[11px] font-mono text-[#78716C] mb-2 px-1", children: [
+          /* @__PURE__ */ jsx5("span", { children: "INPUT CH-1 [SPECTROGRAM]" }),
+          /* @__PURE__ */ jsx5("span", { children: isRecording ? "LIVE STREAMING..." : "BUFFER READY" })
+        ] }),
+        /* @__PURE__ */ jsx5(
+          "canvas",
+          {
+            ref: canvasRef,
+            width: 800,
+            height: 90,
+            className: "w-full h-24 block rounded"
+          }
+        ),
+        /* @__PURE__ */ jsxs5("div", { className: "mt-2 flex items-center justify-between text-[11px] text-[#78716C] px-1", children: [
+          /* @__PURE__ */ jsx5("span", { children: "Low-Cut: 80Hz" }),
+          /* @__PURE__ */ jsx5("span", { children: "Tape Bias: Low Hiss" }),
+          /* @__PURE__ */ jsx5("span", { children: "Dynamic Range: 84 dB" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs5("div", { className: "flex flex-col sm:flex-row items-center justify-between gap-4 pt-2", children: [
+        /* @__PURE__ */ jsx5("div", { className: "text-xs text-[#57534E]", children: hasCompletedAnalysis ? /* @__PURE__ */ jsxs5("span", { className: "flex items-center gap-1.5 text-[#15803D] font-medium", children: [
+          /* @__PURE__ */ jsx5(CheckCircle2, { className: "w-4 h-4" }),
+          /* @__PURE__ */ jsx5("span", { children: "AI Speech Analysis & Entity Extraction Complete" })
+        ] }) : /* @__PURE__ */ jsx5("span", { children: "Ready to execute regional phonetics and entity parsing." }) }),
+        /* @__PURE__ */ jsxs5(
+          "button",
+          {
+            onClick: handleRunAiProcessing,
+            disabled: isProcessing,
+            className: `cursor-pointer px-5 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all shadow-xs ${isProcessing ? "bg-[#E5DFD5] text-[#78716C] cursor-not-allowed" : "bg-[#1C1917] hover:bg-[#292524] text-white"}`,
+            children: [
+              /* @__PURE__ */ jsx5(RefreshCw, { className: `w-3.5 h-3.5 ${isProcessing ? "animate-spin" : ""}` }),
+              /* @__PURE__ */ jsx5("span", { children: isProcessing ? "Running AI Engine..." : "Run AI Transcription & Entity Extraction" })
+            ]
+          }
+        )
+      ] }),
+      isProcessing && /* @__PURE__ */ jsxs5("div", { className: "bg-[#FAF7F2] p-4 rounded-lg border border-[#E5DFD5] space-y-2", children: [
+        /* @__PURE__ */ jsxs5("div", { className: "text-xs font-semibold uppercase tracking-wider text-[#9A3412]", children: [
+          "Processing Stage ",
+          processingStep,
+          " of 4"
+        ] }),
+        /* @__PURE__ */ jsx5("div", { className: "w-full bg-[#E5DFD5] h-2 rounded-full overflow-hidden", children: /* @__PURE__ */ jsx5(
+          "div",
+          {
+            className: "bg-[#9A3412] h-full transition-all duration-500 rounded-full",
+            style: { width: `${processingStep * 25}%` }
+          }
+        ) }),
+        /* @__PURE__ */ jsxs5("div", { className: "text-xs text-[#57534E]", children: [
+          processingStep === 1 && "De-noising field tape & isolating vocal frequencies...",
+          processingStep === 2 && "Detecting regional phonemes & classifying delta dialect...",
+          processingStep === 3 && "Generating Bengali phonetic transcript and English alignment...",
+          processingStep === 4 && "Resolving historical Named Entities (NER) & coordinates..."
+        ] })
+      ] })
+    ] }),
+    hasCompletedAnalysis && /* @__PURE__ */ jsx5("div", { className: "space-y-6", children: /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-6", children: [
+      /* @__PURE__ */ jsxs5("div", { className: "lg:col-span-2 bg-[#FFFFFF] rounded-xl border border-[#E5DFD5] p-6 shadow-xs space-y-5", children: [
+        /* @__PURE__ */ jsxs5("div", { className: "border-b border-[#F5EFEB] pb-3 flex items-center justify-between", children: [
+          /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-2 font-serif text-lg font-bold text-[#1C1917]", children: [
+            /* @__PURE__ */ jsx5(Languages, { className: "w-4 h-4 text-[#9A3412]" }),
+            /* @__PURE__ */ jsx5("span", { children: "Dynamic Speech Transcription" })
+          ] }),
+          /* @__PURE__ */ jsx5("span", { className: "text-xs font-mono text-[#78716C] bg-[#FAF7F2] px-2 py-0.5 rounded border border-[#E5DFD5]", children: "WER: 4.8% (Accurate)" })
+        ] }),
+        /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsxs5("div", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-2 flex items-center justify-between", children: [
+            /* @__PURE__ */ jsx5("span", { children: "Bengali Vernacular Stream (\u09AC\u09BE\u0982\u09B2\u09BE \u09AC\u09AF\u09BC\u09BE\u09A8)" }),
+            /* @__PURE__ */ jsxs5("span", { className: "text-[11px] font-normal text-[#9A3412]", children: [
+              "Dialect: ",
+              activePreset.dialect
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx5("div", { className: "bg-[#FAF7F2] p-4 rounded-lg border border-[#D6CEBE] text-sm text-[#1C1917] leading-relaxed font-sans", children: activePreset.transcriptBn })
+        ] }),
+        /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsx5("div", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-2", children: "Curatorial English Translation" }),
+          /* @__PURE__ */ jsxs5("div", { className: "bg-[#FAF7F2] p-4 rounded-lg border border-[#D6CEBE] text-sm text-[#44403C] leading-relaxed italic font-serif", children: [
+            '"',
+            activePreset.transcriptEn,
+            '"'
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs5("div", { className: "bg-[#FFFFFF] rounded-xl border border-[#E5DFD5] p-6 shadow-xs flex flex-col justify-between space-y-5", children: [
+        /* @__PURE__ */ jsxs5("div", { children: [
+          /* @__PURE__ */ jsxs5("div", { className: "border-b border-[#F5EFEB] pb-3 mb-4", children: [
+            /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-2 font-serif text-lg font-bold text-[#1C1917]", children: [
+              /* @__PURE__ */ jsx5(Sparkles5, { className: "w-4 h-4 text-[#9A3412]" }),
+              /* @__PURE__ */ jsx5("span", { children: "Extracted Knowledge Graph" })
+            ] }),
+            /* @__PURE__ */ jsx5("div", { className: "text-xs text-[#78716C] mt-0.5", children: "Automatically parsed entities ready for national archive indexing." })
+          ] }),
+          /* @__PURE__ */ jsxs5("div", { className: "space-y-3 mb-5", children: [
+            /* @__PURE__ */ jsxs5("div", { className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] text-xs", children: [
+              /* @__PURE__ */ jsx5("div", { className: "text-[#78716C] uppercase tracking-wider text-[10px] font-semibold mb-0.5", children: "Detected Regional Dialect" }),
+              /* @__PURE__ */ jsxs5("div", { className: "font-bold text-[#1C1917] flex items-center justify-between", children: [
+                /* @__PURE__ */ jsx5("span", { children: activePreset.dialect }),
+                /* @__PURE__ */ jsx5("span", { className: "font-mono text-[#9A3412]", children: "96.4% confidence" })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxs5("div", { className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] text-xs", children: [
+              /* @__PURE__ */ jsx5("div", { className: "text-[#78716C] uppercase tracking-wider text-[10px] font-semibold mb-0.5", children: "Resolved District & Coordinates" }),
+              /* @__PURE__ */ jsxs5("div", { className: "font-bold text-[#1C1917] flex items-center justify-between", children: [
+                /* @__PURE__ */ jsxs5("span", { className: "flex items-center gap-1", children: [
+                  /* @__PURE__ */ jsx5(MapPin4, { className: "w-3 h-3 text-[#9A3412]" }),
+                  activePreset.district,
+                  " District"
+                ] }),
+                /* @__PURE__ */ jsx5("span", { className: "font-mono text-[#78716C]", children: "Verified Station" })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxs5("div", { className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] text-xs", children: [
+              /* @__PURE__ */ jsx5("div", { className: "text-[#78716C] uppercase tracking-wider text-[10px] font-semibold mb-0.5", children: "Identified Historical Era" }),
+              /* @__PURE__ */ jsxs5("div", { className: "font-bold text-[#1C1917] flex items-center gap-1", children: [
+                /* @__PURE__ */ jsx5(Calendar, { className: "w-3 h-3 text-[#9A3412]" }),
+                /* @__PURE__ */ jsx5("span", { children: activePreset.era })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs5("div", { children: [
+            /* @__PURE__ */ jsxs5("div", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-2 flex items-center gap-1", children: [
+              /* @__PURE__ */ jsx5(Tag2, { className: "w-3 h-3 text-[#9A3412]" }),
+              /* @__PURE__ */ jsxs5("span", { children: [
+                "Extracted Entities (",
+                activePreset.entities.length,
+                ")"
+              ] })
+            ] }),
+            /* @__PURE__ */ jsx5("div", { className: "space-y-2", children: activePreset.entities.map((ent, i) => /* @__PURE__ */ jsxs5(
+              "div",
+              {
+                className: "p-2 bg-[#FAF7F2] rounded border border-[#E5DFD5] text-xs",
+                children: [
+                  /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between mb-0.5", children: [
+                    /* @__PURE__ */ jsx5("span", { className: "font-semibold text-[#1C1917]", children: ent.name }),
+                    /* @__PURE__ */ jsx5("span", { className: "text-[10px] uppercase font-mono text-[#9A3412] bg-[#FAF0EB] px-1.5 py-0.2 rounded", children: ent.category })
+                  ] }),
+                  ent.context && /* @__PURE__ */ jsx5("p", { className: "text-[11px] text-[#78716C] leading-snug", children: ent.context })
+                ]
+              },
+              i
+            )) })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx5("div", { className: "pt-4 border-t border-[#E5DFD5]", children: savedStoryId ? /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
+          /* @__PURE__ */ jsxs5("div", { className: "p-2.5 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg text-xs text-[#15803D] flex items-center gap-2", children: [
+            /* @__PURE__ */ jsx5(CheckCircle2, { className: "w-4 h-4 shrink-0" }),
+            /* @__PURE__ */ jsx5("span", { children: "Indexed into National Archive!" })
+          ] }),
+          /* @__PURE__ */ jsxs5(
+            "button",
+            {
+              onClick: () => onNavigateToMap(savedStoryId),
+              className: "cursor-pointer w-full py-2 bg-[#1C1917] hover:bg-[#292524] text-white rounded text-xs font-semibold flex items-center justify-center gap-2 transition-colors",
+              children: [
+                /* @__PURE__ */ jsx5("span", { children: "View Station on Map" }),
+                /* @__PURE__ */ jsx5(ArrowRight2, { className: "w-3.5 h-3.5" })
+              ]
+            }
+          )
+        ] }) : /* @__PURE__ */ jsxs5(
+          "button",
+          {
+            onClick: handleSaveToArchive,
+            className: "cursor-pointer w-full py-2.5 bg-[#9A3412] hover:bg-[#7C2D12] text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs",
+            children: [
+              /* @__PURE__ */ jsx5(Save, { className: "w-3.5 h-3.5" }),
+              /* @__PURE__ */ jsx5("span", { children: "Save & Index to National Archive" })
+            ]
+          }
+        ) })
+      ] })
+    ] }) })
+  ] }) });
+};
+
+// src/components/AnalyticsView.tsx
+import { useState as useState4 } from "react";
+import {
+  BarChart3 as BarChart32,
+  Clock as Clock2,
+  Globe2,
+  Sparkles as Sparkles6,
+  ArrowRight as ArrowRight3,
+  Award
+} from "lucide-react";
+import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+var AnalyticsView = ({
+  stories,
+  onSelectStoryForDetail,
+  onNavigateToView,
+  onFilterDistrict
+}) => {
+  const [selectedMatrixCell, setSelectedMatrixCell] = useState4(null);
+  const matrixData = [
+    {
+      district: "Chattogram",
+      districtId: "chattogram",
+      theme: "1971 Naval Warfare & Operation Jackpot",
+      storyId: "bha-1971-ctg-01",
+      narrator: "Master Serajul Islam",
+      count: 14
+    },
+    {
+      district: "Dhaka",
+      districtId: "dhaka",
+      theme: "1952 Language Movement & Artisan Solidarity",
+      storyId: "bha-1952-dhk-02",
+      narrator: "Rabeya Khatun",
+      count: 22
+    },
+    {
+      district: "Sylhet",
+      districtId: "sylhet",
+      theme: "Tea Garden Labor Resistance & Nagri Scrolls",
+      storyId: "bha-1968-syl-03",
+      narrator: "Dewan Mokhlesur Rahman",
+      count: 18
+    },
+    {
+      district: "Barishal",
+      districtId: "barishal",
+      theme: "1970 Bhola Cyclone & Floating River Flotillas",
+      storyId: "bha-1970-bar-04",
+      narrator: "Anwara Begum",
+      count: 16
+    },
+    {
+      district: "Rajshahi",
+      districtId: "rajshahi",
+      theme: "Padma River Erosion & Mulberry Silk Guilds",
+      storyId: "bha-1960-raj-05",
+      narrator: "Harun-or-Rashid",
+      count: 12
+    },
+    {
+      district: "Khulna",
+      districtId: "khulna",
+      theme: "Sundarbans Bawali Folklore & Mangrove Resistance",
+      storyId: "bha-1971-khl-06",
+      narrator: "Subol Chandra Das",
+      count: 11
+    }
+  ];
+  return /* @__PURE__ */ jsx6("div", { className: "flex-1 bg-[#FAF7F2] p-4 lg:p-8 overflow-y-auto", children: /* @__PURE__ */ jsxs6("div", { className: "max-w-6xl mx-auto space-y-8", children: [
+    /* @__PURE__ */ jsxs6("div", { className: "border-b border-[#E5DFD5] pb-5", children: [
+      /* @__PURE__ */ jsxs6("div", { className: "text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-1 flex items-center gap-1.5", children: [
+        /* @__PURE__ */ jsx6(BarChart32, { className: "w-3.5 h-3.5" }),
+        /* @__PURE__ */ jsx6("span", { children: "Quantitative Preservation Analysis" })
+      ] }),
+      /* @__PURE__ */ jsx6("h1", { className: "font-serif text-3xl lg:text-4xl font-bold text-[#1C1917] tracking-tight", children: "Generational Analytics & Cross-Links" }),
+      /* @__PURE__ */ jsx6("p", { className: "text-sm text-[#78716C] max-w-2xl mt-1.5 leading-relaxed", children: "Correlating eyewitness generational demographics, thematic distribution frequencies, and regional oral dialects across Bangladesh." })
+    ] }),
+    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4", children: [
+      /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] shadow-xs", children: [
+        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs text-[#78716C] mb-2", children: [
+          /* @__PURE__ */ jsx6("span", { className: "uppercase tracking-wider font-semibold", children: "Audio Preserved" }),
+          /* @__PURE__ */ jsx6(Clock2, { className: "w-4 h-4 text-[#9A3412]" })
+        ] }),
+        /* @__PURE__ */ jsx6("div", { className: "font-serif text-3xl font-bold text-[#1C1917] tabular-nums", children: DEMOGRAPHIC_METRICS.totalHours }),
+        /* @__PURE__ */ jsxs6("div", { className: "text-xs text-[#78716C] mt-1", children: [
+          "Across ",
+          /* @__PURE__ */ jsx6("span", { className: "font-mono text-[#1C1917] font-semibold", children: "200" }),
+          " field sessions"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] shadow-xs", children: [
+        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs text-[#78716C] mb-2", children: [
+          /* @__PURE__ */ jsx6("span", { className: "uppercase tracking-wider font-semibold", children: "Active Districts" }),
+          /* @__PURE__ */ jsx6(Globe2, { className: "w-4 h-4 text-[#9A3412]" })
+        ] }),
+        /* @__PURE__ */ jsx6("div", { className: "font-serif text-3xl font-bold text-[#1C1917] tabular-nums", children: "64 Districts" }),
+        /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C] mt-1", children: "All 8 administrative divisions covered" })
+      ] }),
+      /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] shadow-xs", children: [
+        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs text-[#78716C] mb-2", children: [
+          /* @__PURE__ */ jsx6("span", { className: "uppercase tracking-wider font-semibold", children: "Regional Dialects" }),
+          /* @__PURE__ */ jsx6(Award, { className: "w-4 h-4 text-[#9A3412]" })
+        ] }),
+        /* @__PURE__ */ jsxs6("div", { className: "font-serif text-3xl font-bold text-[#1C1917] tabular-nums", children: [
+          DEMOGRAPHIC_METRICS.distinctDialects,
+          " Dialects"
+        ] }),
+        /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C] mt-1", children: "Phonetically mapped & catalogued" })
+      ] }),
+      /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] shadow-xs", children: [
+        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs text-[#78716C] mb-2", children: [
+          /* @__PURE__ */ jsx6("span", { className: "uppercase tracking-wider font-semibold", children: "Identified Entities" }),
+          /* @__PURE__ */ jsx6(Sparkles6, { className: "w-4 h-4 text-[#9A3412]" })
+        ] }),
+        /* @__PURE__ */ jsx6("div", { className: "font-serif text-3xl font-bold text-[#1C1917] tabular-nums", children: "1,480 NERs" }),
+        /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C] mt-1", children: "Persons, events, and geocoded sites" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6", children: [
+      /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-6 rounded-xl border border-[#E5DFD5] shadow-xs space-y-5", children: [
+        /* @__PURE__ */ jsxs6("div", { className: "border-b border-[#F5EFEB] pb-3", children: [
+          /* @__PURE__ */ jsx6("h2", { className: "font-serif text-xl font-bold text-[#1C1917]", children: "Thematic Distribution" }),
+          /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C] mt-0.5", children: "Distribution of oral testimonies categorized by historical period." })
+        ] }),
+        /* @__PURE__ */ jsx6("div", { className: "space-y-4", children: DEMOGRAPHIC_METRICS.thematicBreakdown.map((theme, index) => /* @__PURE__ */ jsxs6("div", { className: "space-y-1.5", children: [
+          /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs", children: [
+            /* @__PURE__ */ jsx6("span", { className: "font-semibold text-[#1C1917]", children: theme.theme }),
+            /* @__PURE__ */ jsxs6("span", { className: "font-mono text-[#78716C] tabular-nums", children: [
+              theme.count,
+              " testimonies (",
+              theme.percentage,
+              "%)"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx6("div", { className: "w-full bg-[#FAF7F2] h-3 rounded-full overflow-hidden border border-[#E5DFD5]", children: /* @__PURE__ */ jsx6(
+            "div",
+            {
+              className: "h-full rounded-full transition-all duration-700",
+              style: {
+                width: `${theme.percentage * 2}%`,
+                backgroundColor: theme.color
+              }
+            }
+          ) })
+        ] }, index)) }),
+        /* @__PURE__ */ jsxs6("div", { className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] text-xs text-[#78716C] leading-relaxed", children: [
+          /* @__PURE__ */ jsx6("strong", { className: "text-[#1C1917]", children: "Archival Priority Note:" }),
+          " 1971 Liberation War eyewitnesses over the age of 80 represent the most urgent preservation focus before first-hand testimonies are lost."
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-6 rounded-xl border border-[#E5DFD5] shadow-xs space-y-5", children: [
+        /* @__PURE__ */ jsxs6("div", { className: "border-b border-[#F5EFEB] pb-3", children: [
+          /* @__PURE__ */ jsx6("h2", { className: "font-serif text-xl font-bold text-[#1C1917]", children: "Generational Demographics" }),
+          /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C] mt-0.5", children: "Eyewitness informant distribution by age demographic bracket." })
+        ] }),
+        /* @__PURE__ */ jsx6("div", { className: "space-y-3.5", children: DEMOGRAPHIC_METRICS.ageDemographics.map((demo, index) => /* @__PURE__ */ jsxs6(
+          "div",
+          {
+            className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] space-y-1",
+            children: [
+              /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between", children: [
+                /* @__PURE__ */ jsx6("span", { className: "font-serif font-bold text-sm text-[#1C1917]", children: demo.group }),
+                /* @__PURE__ */ jsxs6("span", { className: "text-xs font-mono font-semibold text-[#9A3412] tabular-nums", children: [
+                  demo.count,
+                  " informants"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C]", children: demo.label })
+            ]
+          },
+          index
+        )) }),
+        /* @__PURE__ */ jsxs6("div", { className: "pt-2 flex items-center justify-between text-xs text-[#78716C]", children: [
+          /* @__PURE__ */ jsxs6("span", { children: [
+            "Earliest informant born: ",
+            /* @__PURE__ */ jsx6("strong", { className: "text-[#1C1917]", children: "1926" })
+          ] }),
+          /* @__PURE__ */ jsxs6("span", { children: [
+            "Youngest tradition bearer: ",
+            /* @__PURE__ */ jsx6("strong", { className: "text-[#1C1917]", children: "1984" })
+          ] })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs6("div", { className: "bg-[#FFFFFF] p-6 rounded-xl border border-[#E5DFD5] shadow-xs space-y-5", children: [
+      /* @__PURE__ */ jsxs6("div", { className: "border-b border-[#F5EFEB] pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2", children: [
+        /* @__PURE__ */ jsxs6("div", { children: [
+          /* @__PURE__ */ jsx6("h2", { className: "font-serif text-xl font-bold text-[#1C1917]", children: "Cross-Link Exploration Matrix" }),
+          /* @__PURE__ */ jsx6("div", { className: "text-xs text-[#78716C] mt-0.5", children: "Direct intersections connecting Bangladeshi districts to foundational historical themes." })
+        ] }),
+        /* @__PURE__ */ jsx6("span", { className: "text-xs text-[#78716C] font-mono", children: "Click any node to inspect related archives" })
+      ] }),
+      /* @__PURE__ */ jsx6("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4", children: matrixData.map((node, i) => {
+        const matchedStory = stories.find((s) => s.id === node.storyId);
+        return /* @__PURE__ */ jsxs6(
+          "div",
+          {
+            onClick: () => {
+              if (matchedStory) onSelectStoryForDetail(matchedStory);
+            },
+            className: "p-4 rounded-lg bg-[#FAF7F2] border border-[#E5DFD5] hover:border-[#9A3412] cursor-pointer transition-all hover:shadow-xs group flex flex-col justify-between",
+            children: [
+              /* @__PURE__ */ jsxs6("div", { children: [
+                /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs mb-1.5", children: [
+                  /* @__PURE__ */ jsx6("span", { className: "font-semibold text-[#9A3412]", children: node.district }),
+                  /* @__PURE__ */ jsxs6("span", { className: "text-[11px] font-mono text-[#78716C] tabular-nums", children: [
+                    node.count,
+                    " Cross-Links"
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsx6("h3", { className: "font-serif text-sm font-bold text-[#1C1917] group-hover:text-[#9A3412] transition-colors leading-snug mb-1", children: node.theme }),
+                /* @__PURE__ */ jsxs6("div", { className: "text-xs text-[#78716C] mb-3", children: [
+                  "Key Informant: ",
+                  /* @__PURE__ */ jsx6("span", { className: "font-medium text-[#1C1917]", children: node.narrator })
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxs6("div", { className: "pt-2 border-t border-[#E5DFD5] flex items-center justify-between text-xs text-[#78716C]", children: [
+                /* @__PURE__ */ jsx6("span", { className: "text-[11px]", children: "Primary Catalog" }),
+                /* @__PURE__ */ jsxs6("span", { className: "text-[#9A3412] font-medium flex items-center gap-1 group-hover:translate-x-0.5 transition-transform", children: [
+                  /* @__PURE__ */ jsx6("span", { children: "Open File" }),
+                  /* @__PURE__ */ jsx6(ArrowRight3, { className: "w-3 h-3" })
+                ] })
+              ] })
+            ]
+          },
+          i
+        );
+      }) })
+    ] })
+  ] }) });
+};
+
+// src/components/AudioPlayerDrawer.tsx
+import { useState as useState5 } from "react";
+import {
+  Play as Play4,
+  Pause as Pause4,
+  Volume2 as Volume25,
+  VolumeX,
+  X,
+  ChevronUp,
+  ChevronDown,
+  MapPin as MapPin5,
+  FileText as FileText2
+} from "lucide-react";
+import { jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
+var AudioPlayerDrawer = ({
+  currentStory,
+  isPlaying,
+  onTogglePlay,
+  onClose,
+  currentTime,
+  progress,
+  onSeek,
+  volume,
+  onVolumeChange,
+  playbackRate,
+  onChangePlaybackRate
+}) => {
+  const [isExpanded, setIsExpanded] = useState5(false);
+  if (!currentStory) return null;
+  const formatTime = (secs) => {
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+  };
+  const handleProgressBarClick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+    onSeek(ratio * currentStory.durationSeconds);
+  };
+  return /* @__PURE__ */ jsxs7("div", { className: "fixed bottom-0 left-0 right-0 z-50 bg-[#FAF7F2] border-t border-[#D6CEBE] shadow-2xl transition-all", children: [
+    isExpanded && /* @__PURE__ */ jsxs7("div", { className: "max-w-5xl mx-auto p-4 lg:p-6 border-b border-[#E5DFD5] bg-[#FFFFFF] max-h-72 overflow-y-auto", children: [
+      /* @__PURE__ */ jsxs7("div", { className: "flex items-center justify-between mb-3", children: [
+        /* @__PURE__ */ jsxs7("div", { className: "text-xs font-semibold uppercase tracking-wider text-[#9A3412] flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsx7(FileText2, { className: "w-3.5 h-3.5" }),
+          /* @__PURE__ */ jsx7("span", { children: "Synchronized Oral Transcript" })
+        ] }),
+        /* @__PURE__ */ jsx7(
+          "button",
+          {
+            onClick: () => setIsExpanded(false),
+            className: "text-xs text-[#78716C] hover:text-[#1C1917]",
+            children: "Close Drawer"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsxs7("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed", children: [
+        /* @__PURE__ */ jsxs7("div", { className: "p-3 bg-[#FAF7F2] rounded border border-[#E5DFD5]", children: [
+          /* @__PURE__ */ jsx7("div", { className: "font-semibold text-[#1C1917] mb-1", children: "Vernacular Bengali (\u09AE\u09CC\u0996\u09BF\u0995 \u09AC\u09DF\u09BE\u09A8)" }),
+          /* @__PURE__ */ jsx7("p", { className: "text-[#44403C] font-sans", children: currentStory.fullTranscriptBn })
+        ] }),
+        /* @__PURE__ */ jsxs7("div", { className: "p-3 bg-[#FAF7F2] rounded border border-[#E5DFD5]", children: [
+          /* @__PURE__ */ jsx7("div", { className: "font-semibold text-[#1C1917] mb-1", children: "Curatorial English Translation" }),
+          /* @__PURE__ */ jsxs7("p", { className: "text-[#44403C] font-serif italic", children: [
+            '"',
+            currentStory.fullTranscriptEn,
+            '"'
+          ] })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs7("div", { className: "max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4", children: [
+      /* @__PURE__ */ jsxs7("div", { className: "flex items-center gap-3 min-w-0 max-w-xs md:max-w-sm", children: [
+        /* @__PURE__ */ jsx7("div", { className: "w-10 h-10 rounded-lg bg-[#9A3412] text-white flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsx7(MapPin5, { className: "w-5 h-5" }) }),
+        /* @__PURE__ */ jsxs7("div", { className: "min-w-0 truncate", children: [
+          /* @__PURE__ */ jsx7("div", { className: "text-xs font-serif font-bold text-[#1C1917] truncate leading-tight", children: currentStory.title }),
+          /* @__PURE__ */ jsxs7("div", { className: "text-[11px] text-[#78716C] truncate mt-0.5", children: [
+            /* @__PURE__ */ jsx7("span", { children: currentStory.speakerName }),
+            /* @__PURE__ */ jsx7("span", { className: "mx-1", children: "\xB7" }),
+            /* @__PURE__ */ jsx7("span", { className: "text-[#9A3412] font-medium", children: currentStory.district }),
+            /* @__PURE__ */ jsx7("span", { className: "mx-1", children: "\xB7" }),
+            /* @__PURE__ */ jsx7("span", { children: currentStory.dialect })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs7("div", { className: "flex-1 max-w-xl flex flex-col items-center gap-1", children: [
+        /* @__PURE__ */ jsxs7("div", { className: "flex items-center gap-4", children: [
+          /* @__PURE__ */ jsxs7(
+            "button",
+            {
+              onClick: () => {
+                const nextRate = playbackRate === 1 ? 1.25 : playbackRate === 1.25 ? 1.5 : 1;
+                onChangePlaybackRate(nextRate);
+              },
+              className: "text-[11px] font-mono px-2 py-0.5 rounded border border-[#E5DFD5] text-[#57534E] hover:bg-[#EFE9DE] transition-colors",
+              title: "Playback Speed",
+              children: [
+                playbackRate,
+                "x"
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsx7(
+            "button",
+            {
+              onClick: onTogglePlay,
+              className: "w-9 h-9 rounded-full bg-[#1C1917] hover:bg-[#9A3412] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer",
+              children: isPlaying ? /* @__PURE__ */ jsx7(Pause4, { className: "w-4 h-4" }) : /* @__PURE__ */ jsx7(Play4, { className: "w-4 h-4 ml-0.5" })
+            }
+          ),
+          /* @__PURE__ */ jsxs7(
+            "button",
+            {
+              onClick: () => setIsExpanded(!isExpanded),
+              className: "text-xs text-[#57534E] hover:text-[#9A3412] flex items-center gap-1 transition-colors px-2 py-0.5 rounded border border-[#E5DFD5] hover:bg-[#EFE9DE]",
+              children: [
+                /* @__PURE__ */ jsx7(FileText2, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ jsx7("span", { className: "hidden sm:inline", children: "Transcript" }),
+                isExpanded ? /* @__PURE__ */ jsx7(ChevronDown, { className: "w-3 h-3" }) : /* @__PURE__ */ jsx7(ChevronUp, { className: "w-3 h-3" })
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxs7("div", { className: "w-full flex items-center gap-2", children: [
+          /* @__PURE__ */ jsx7("span", { className: "text-[11px] font-mono text-[#78716C] tabular-nums shrink-0", children: formatTime(currentTime) }),
+          /* @__PURE__ */ jsx7(
+            "div",
+            {
+              onClick: handleProgressBarClick,
+              className: "flex-1 h-2 bg-[#E5DFD5] rounded-full cursor-pointer relative overflow-hidden group",
+              children: /* @__PURE__ */ jsx7(
+                "div",
+                {
+                  className: "h-full bg-[#9A3412] transition-all rounded-full",
+                  style: { width: `${Math.min(100, Math.max(0, progress * 100))}%` }
+                }
+              )
+            }
+          ),
+          /* @__PURE__ */ jsx7("span", { className: "text-[11px] font-mono text-[#78716C] tabular-nums shrink-0", children: currentStory.duration })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs7("div", { className: "hidden sm:flex items-center gap-3 shrink-0", children: [
+        /* @__PURE__ */ jsxs7("div", { className: "flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsx7(
+            "button",
+            {
+              onClick: () => onVolumeChange(volume > 0 ? 0 : 0.8),
+              className: "text-[#78716C] hover:text-[#1C1917]",
+              children: volume === 0 ? /* @__PURE__ */ jsx7(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ jsx7(Volume25, { className: "w-4 h-4" })
+            }
+          ),
+          /* @__PURE__ */ jsx7(
+            "input",
+            {
+              type: "range",
+              min: "0",
+              max: "1",
+              step: "0.05",
+              value: volume,
+              onChange: (e) => onVolumeChange(parseFloat(e.target.value)),
+              className: "w-16 h-1 accent-[#9A3412] cursor-pointer"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsx7(
+          "button",
+          {
+            onClick: onClose,
+            className: "p-1 text-[#78716C] hover:text-[#1C1917] rounded hover:bg-[#EFE9DE] transition-colors",
+            title: "Close Player",
+            children: /* @__PURE__ */ jsx7(X, { className: "w-4 h-4" })
+          }
+        )
+      ] })
+    ] })
+  ] });
+};
+
+// src/components/StoryDetailModal.tsx
+import { useState as useState6 } from "react";
+import {
+  X as X2,
+  Play as Play5,
+  Pause as Pause5,
+  Sparkles as Sparkles8,
+  Copy,
+  Check
+} from "lucide-react";
+import { Fragment as Fragment4, jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
+var StoryDetailModal = ({
+  story,
+  isOpen,
+  onClose,
+  isPlaying,
+  onTogglePlay,
+  onLocateOnMap
+}) => {
+  const [copiedCitation, setCopiedCitation] = useState6(false);
+  const [activeTab, setActiveTab] = useState6("both");
+  if (!isOpen || !story) return null;
+  const citationText = `${story.speakerName}. (${story.recordingYear}). "${story.title}". Bangladesh Oral History Archive, Accession: ${story.accessionNumber}. Recording location: ${story.locationDetail}, Bangladesh.`;
+  const handleCopyCitation = () => {
+    navigator.clipboard.writeText(citationText);
+    setCopiedCitation(true);
+    setTimeout(() => setCopiedCitation(false), 2e3);
+  };
+  return /* @__PURE__ */ jsx8("div", { className: "fixed inset-0 z-50 bg-[#1C1917]/70 backdrop-blur-xs flex items-center justify-center p-4 lg:p-6 overflow-y-auto", children: /* @__PURE__ */ jsxs8(
+    "div",
+    {
+      className: "bg-[#FAF7F2] w-full max-w-4xl rounded-2xl border border-[#D6CEBE] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col my-auto",
+      onClick: (e) => e.stopPropagation(),
+      children: [
+        /* @__PURE__ */ jsxs8("div", { className: "bg-[#FFFFFF] p-5 border-b border-[#E5DFD5] flex items-start justify-between gap-4", children: [
+          /* @__PURE__ */ jsxs8("div", { children: [
+            /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-2 text-xs text-[#78716C] mb-1.5 flex-wrap", children: [
+              /* @__PURE__ */ jsx8("span", { className: "font-mono text-[#9A3412] font-semibold", children: story.accessionNumber }),
+              /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", children: "\xB7" }),
+              /* @__PURE__ */ jsxs8("span", { className: "font-semibold text-[#1C1917]", children: [
+                story.district,
+                " District"
+              ] }),
+              /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", children: "\xB7" }),
+              /* @__PURE__ */ jsx8("span", { children: story.dialect }),
+              /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", children: "\xB7" }),
+              /* @__PURE__ */ jsx8("span", { className: "font-mono tabular-nums", children: story.duration })
+            ] }),
+            /* @__PURE__ */ jsx8("h2", { className: "font-serif text-2xl lg:text-3xl font-bold text-[#1C1917] leading-tight", children: story.title }),
+            /* @__PURE__ */ jsx8("div", { className: "font-serif text-sm text-[#78716C] mt-1 italic", children: story.bengaliTitle })
+          ] }),
+          /* @__PURE__ */ jsx8(
+            "button",
+            {
+              onClick: onClose,
+              className: "p-1.5 rounded-lg text-[#78716C] hover:text-[#1C1917] hover:bg-[#FAF7F2] transition-colors",
+              children: /* @__PURE__ */ jsx8(X2, { className: "w-5 h-5" })
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxs8("div", { className: "flex-1 overflow-y-auto p-6 space-y-6", children: [
+          /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-[#FFFFFF] rounded-xl border border-[#E5DFD5] text-xs", children: [
+            /* @__PURE__ */ jsxs8("div", { children: [
+              /* @__PURE__ */ jsx8("span", { className: "text-[#78716C] uppercase tracking-wider text-[10px] block font-semibold", children: "Oral Informant" }),
+              /* @__PURE__ */ jsx8("span", { className: "font-semibold text-[#1C1917] text-sm block mt-0.5", children: story.speakerName }),
+              /* @__PURE__ */ jsxs8("span", { className: "text-[#78716C]", children: [
+                "Age ",
+                story.speakerAge,
+                " (b. ",
+                story.speakerBirthYear,
+                ")"
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxs8("div", { children: [
+              /* @__PURE__ */ jsx8("span", { className: "text-[#78716C] uppercase tracking-wider text-[10px] block font-semibold", children: "Role & Informant Status" }),
+              /* @__PURE__ */ jsx8("span", { className: "font-medium text-[#1C1917] block mt-0.5", children: story.speakerRole }),
+              /* @__PURE__ */ jsx8("span", { className: "text-[#78716C]", children: "Eyewitness" })
+            ] }),
+            /* @__PURE__ */ jsxs8("div", { children: [
+              /* @__PURE__ */ jsx8("span", { className: "text-[#78716C] uppercase tracking-wider text-[10px] block font-semibold", children: "Historical Epoch" }),
+              /* @__PURE__ */ jsx8("span", { className: "font-medium text-[#1C1917] block mt-0.5", children: story.era }),
+              /* @__PURE__ */ jsx8("span", { className: "text-[#9A3412] font-semibold", children: story.historicalPeriod })
+            ] }),
+            /* @__PURE__ */ jsxs8("div", { children: [
+              /* @__PURE__ */ jsx8("span", { className: "text-[#78716C] uppercase tracking-wider text-[10px] block font-semibold", children: "Field Geocoding" }),
+              /* @__PURE__ */ jsxs8("span", { className: "font-mono text-[#1C1917] block mt-0.5", children: [
+                story.coordinates[0].toFixed(4),
+                "\xB0 N, ",
+                story.coordinates[1].toFixed(4),
+                "\xB0 E"
+              ] }),
+              /* @__PURE__ */ jsx8(
+                "button",
+                {
+                  onClick: () => {
+                    onClose();
+                    onLocateOnMap(story.id);
+                  },
+                  className: "text-[#9A3412] hover:underline font-medium inline-block mt-0.5 cursor-pointer",
+                  children: "Locate Station Pin \u2192"
+                }
+              )
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs8("div", { className: "p-4 bg-[#FAF7F2] rounded-xl border border-[#D6CEBE] flex items-center justify-between gap-4", children: [
+            /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsx8(
+                "button",
+                {
+                  onClick: onTogglePlay,
+                  className: "w-10 h-10 rounded-full bg-[#9A3412] hover:bg-[#7C2D12] text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer shrink-0",
+                  children: isPlaying ? /* @__PURE__ */ jsx8(Pause5, { className: "w-5 h-5" }) : /* @__PURE__ */ jsx8(Play5, { className: "w-5 h-5 ml-0.5" })
+                }
+              ),
+              /* @__PURE__ */ jsxs8("div", { children: [
+                /* @__PURE__ */ jsx8("div", { className: "font-semibold text-xs text-[#1C1917]", children: isPlaying ? "Playing Audio Recording" : "Listen to Primary Field Recording" }),
+                /* @__PURE__ */ jsxs8("div", { className: "text-[11px] text-[#78716C]", children: [
+                  story.duration,
+                  " \xB7 High fidelity audio with transcription sync"
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-2", children: [
+              /* @__PURE__ */ jsx8(
+                "button",
+                {
+                  onClick: () => setActiveTab("both"),
+                  className: `px-2.5 py-1 text-xs rounded transition-colors ${activeTab === "both" ? "bg-[#1C1917] text-white" : "bg-[#FFFFFF] text-[#57534E] hover:bg-[#EFE9DE]"}`,
+                  children: "Bilingual Split"
+                }
+              ),
+              /* @__PURE__ */ jsx8(
+                "button",
+                {
+                  onClick: () => setActiveTab("bn"),
+                  className: `px-2.5 py-1 text-xs rounded transition-colors ${activeTab === "bn" ? "bg-[#1C1917] text-white" : "bg-[#FFFFFF] text-[#57534E] hover:bg-[#EFE9DE]"}`,
+                  children: "Bengali Only"
+                }
+              ),
+              /* @__PURE__ */ jsx8(
+                "button",
+                {
+                  onClick: () => setActiveTab("en"),
+                  className: `px-2.5 py-1 text-xs rounded transition-colors ${activeTab === "en" ? "bg-[#1C1917] text-white" : "bg-[#FFFFFF] text-[#57534E] hover:bg-[#EFE9DE]"}`,
+                  children: "English Only"
+                }
+              )
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs8("div", { className: `grid ${activeTab === "both" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"} gap-6`, children: [
+            (activeTab === "both" || activeTab === "bn") && /* @__PURE__ */ jsxs8("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] space-y-3", children: [
+              /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between border-b border-[#F5EFEB] pb-2", children: [
+                /* @__PURE__ */ jsxs8("div", { className: "font-serif font-bold text-[#1C1917] text-base", children: [
+                  "\u09AE\u09C2\u09B2 \u09AC\u09BE\u0982\u09B2\u09BE \u09AE\u09CC\u0996\u09BF\u0995 \u09AC\u09AF\u09BC\u09BE\u09A8 (",
+                  story.dialect,
+                  ")"
+                ] }),
+                /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-mono text-[#78716C]", children: "Audio Synced" })
+              ] }),
+              /* @__PURE__ */ jsx8("div", { className: "text-sm leading-relaxed text-[#1C1917] font-sans space-y-3", children: /* @__PURE__ */ jsx8("p", { children: story.fullTranscriptBn }) })
+            ] }),
+            (activeTab === "both" || activeTab === "en") && /* @__PURE__ */ jsxs8("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] space-y-3", children: [
+              /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between border-b border-[#F5EFEB] pb-2", children: [
+                /* @__PURE__ */ jsx8("div", { className: "font-serif font-bold text-[#1C1917] text-base", children: "Curatorial English Translation" }),
+                /* @__PURE__ */ jsx8("span", { className: "text-[11px] text-[#78716C] font-mono", children: "Scholarly Edition" })
+              ] }),
+              /* @__PURE__ */ jsx8("div", { className: "text-sm leading-relaxed text-[#292524] font-serif space-y-3 italic", children: /* @__PURE__ */ jsxs8("p", { children: [
+                '"',
+                story.fullTranscriptEn,
+                '"'
+              ] }) })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs8("div", { className: "bg-[#FFFFFF] p-5 rounded-xl border border-[#E5DFD5] space-y-3", children: [
+            /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-2 font-serif font-bold text-[#1C1917]", children: [
+              /* @__PURE__ */ jsx8(Sparkles8, { className: "w-4 h-4 text-[#9A3412]" }),
+              /* @__PURE__ */ jsx8("span", { children: "Extracted Historical Named Entities & Traditions" })
+            ] }),
+            /* @__PURE__ */ jsx8("div", { className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3", children: story.entities.map((entity, i) => /* @__PURE__ */ jsxs8("div", { className: "p-3 bg-[#FAF7F2] rounded-lg border border-[#E5DFD5] text-xs", children: [
+              /* @__PURE__ */ jsx8("div", { className: "text-[10px] uppercase font-mono text-[#9A3412] font-semibold mb-0.5", children: entity.category }),
+              /* @__PURE__ */ jsx8("div", { className: "font-semibold text-[#1C1917]", children: entity.name }),
+              entity.context && /* @__PURE__ */ jsx8("div", { className: "text-[#78716C] text-[11px] mt-1 leading-snug", children: entity.context })
+            ] }, i)) })
+          ] }),
+          /* @__PURE__ */ jsxs8("div", { className: "p-4 bg-[#FFFFFF] rounded-xl border border-[#E5DFD5] space-y-3", children: [
+            /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between", children: [
+              /* @__PURE__ */ jsx8("span", { className: "text-xs font-semibold uppercase tracking-wider text-[#78716C]", children: "Archival Provenance & Citation" }),
+              /* @__PURE__ */ jsx8(
+                "button",
+                {
+                  onClick: handleCopyCitation,
+                  className: "cursor-pointer text-xs text-[#9A3412] hover:text-[#7C2D12] font-semibold flex items-center gap-1",
+                  children: copiedCitation ? /* @__PURE__ */ jsxs8(Fragment4, { children: [
+                    /* @__PURE__ */ jsx8(Check, { className: "w-3.5 h-3.5 text-[#15803D]" }),
+                    /* @__PURE__ */ jsx8("span", { children: "Citation Copied!" })
+                  ] }) : /* @__PURE__ */ jsxs8(Fragment4, { children: [
+                    /* @__PURE__ */ jsx8(Copy, { className: "w-3.5 h-3.5" }),
+                    /* @__PURE__ */ jsx8("span", { children: "Copy Citation (APA/Chicago)" })
+                  ] })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsx8("p", { className: "text-xs text-[#57534E] leading-relaxed font-mono bg-[#FAF7F2] p-2.5 rounded border border-[#E5DFD5]", children: citationText }),
+            /* @__PURE__ */ jsxs8("div", { className: "text-[11px] text-[#78716C]", children: [
+              story.provenance,
+              " Curated by ",
+              story.interviewer,
+              "."
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxs8("div", { className: "p-4 bg-[#FFFFFF] border-t border-[#E5DFD5] flex items-center justify-between", children: [
+          /* @__PURE__ */ jsxs8("div", { className: "text-xs text-[#78716C]", children: [
+            "Oral History Accession ID: ",
+            /* @__PURE__ */ jsx8("strong", { className: "text-[#1C1917]", children: story.accessionNumber })
+          ] }),
+          /* @__PURE__ */ jsx8(
+            "button",
+            {
+              onClick: onClose,
+              className: "px-4 py-1.5 bg-[#1C1917] hover:bg-[#292524] text-white rounded text-xs font-semibold transition-colors cursor-pointer",
+              children: "Close Viewer"
+            }
+          )
+        ] })
+      ]
+    }
+  ) });
+};
+
+// src/App.tsx
+import { jsx as jsx9, jsxs as jsxs9 } from "react/jsx-runtime";
+function App() {
+  const [currentView, setCurrentView] = useState7("map");
+  const [stories, setStories] = useState7(SAMPLE_STORIES);
+  const [selectedStoryId, setSelectedStoryId] = useState7(SAMPLE_STORIES[0].id);
+  const [selectedDistrict, setSelectedDistrict] = useState7("all");
+  const [detailModalStory, setDetailModalStory] = useState7(null);
+  const [playingStory, setPlayingStory] = useState7(null);
+  const [isPlaying, setIsPlaying] = useState7(false);
+  const [currentTime, setCurrentTime] = useState7(0);
+  const [progress, setProgress] = useState7(0);
+  const [volume, setVolume] = useState7(0.8);
+  const [playbackRate, setPlaybackRate] = useState7(1);
+  const handlePlayAudio = (story) => {
+    setPlayingStory(story);
+    setIsPlaying(true);
+    audioSynthesizer.playStory(
+      story.id,
+      story.durationSeconds,
+      0,
+      (current, prog) => {
+        setCurrentTime(current);
+        setProgress(prog);
+      },
+      () => {
+        setIsPlaying(false);
+        setCurrentTime(0);
+        setProgress(0);
+      }
+    );
+  };
+  const handlePauseAudio = () => {
+    audioSynthesizer.pause();
+    setIsPlaying(false);
+  };
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      handlePauseAudio();
+    } else if (playingStory) {
+      setIsPlaying(true);
+      audioSynthesizer.resume(
+        (current, prog) => {
+          setCurrentTime(current);
+          setProgress(prog);
+        },
+        () => {
+          setIsPlaying(false);
+          setCurrentTime(0);
+          setProgress(0);
+        }
+      );
+    }
+  };
+  const handleSeekAudio = (seconds) => {
+    setCurrentTime(seconds);
+    if (playingStory) {
+      setProgress(seconds / playingStory.durationSeconds);
+      audioSynthesizer.seek(seconds);
+    }
+  };
+  const handleVolumeChange = (val) => {
+    setVolume(val);
+    audioSynthesizer.setVolume(val);
+  };
+  const handleChangePlaybackRate = (rate) => {
+    setPlaybackRate(rate);
+    audioSynthesizer.setPlaybackRate(rate);
+  };
+  const handleClosePlayer = () => {
+    audioSynthesizer.stop();
+    setIsPlaying(false);
+    setPlayingStory(null);
+    setCurrentTime(0);
+    setProgress(0);
+  };
+  const handleSaveNewStory = (newStory) => {
+    setStories((prev) => [newStory, ...prev]);
+    setSelectedStoryId(newStory.id);
+  };
+  const handleNavigateToMapWithStory = (storyId) => {
+    setSelectedStoryId(storyId);
+    setCurrentView("map");
+  };
+  return /* @__PURE__ */ jsxs9("div", { className: "min-h-screen bg-[#FAF7F2] text-[#1E1C1A] flex flex-col font-sans", children: [
+    /* @__PURE__ */ jsx9(
+      Navbar,
+      {
+        currentView,
+        onSelectView: (view) => setCurrentView(view),
+        storyCount: stories.length
+      }
+    ),
+    /* @__PURE__ */ jsxs9("div", { className: "flex-1 flex flex-col lg:flex-row pb-20", children: [
+      /* @__PURE__ */ jsx9(
+        Sidebar,
+        {
+          currentView,
+          onSelectView: (view) => setCurrentView(view),
+          selectedDistrict,
+          onSelectDistrict: (district) => setSelectedDistrict(district),
+          totalStories: stories.length
+        }
+      ),
+      /* @__PURE__ */ jsxs9("main", { className: "flex-1 flex flex-col min-w-0", children: [
+        currentView === "map" && /* @__PURE__ */ jsx9(
+          MapView,
+          {
+            stories,
+            selectedStoryId,
+            onSelectStory: (id) => setSelectedStoryId(id),
+            onOpenStoryDetail: (story) => setDetailModalStory(story),
+            playingStoryId: isPlaying && playingStory ? playingStory.id : null,
+            onPlayAudio: handlePlayAudio,
+            onPauseAudio: handlePauseAudio,
+            selectedDistrict,
+            onSelectDistrict: (dist) => setSelectedDistrict(dist)
+          }
+        ),
+        currentView === "directory" && /* @__PURE__ */ jsx9(
+          DirectoryView,
+          {
+            stories,
+            onOpenStoryDetail: (story) => setDetailModalStory(story),
+            playingStoryId: isPlaying && playingStory ? playingStory.id : null,
+            onPlayAudio: handlePlayAudio,
+            onPauseAudio: handlePauseAudio,
+            selectedDistrict,
+            onSelectDistrict: (dist) => setSelectedDistrict(dist),
+            onSelectStoryForMap: (storyId) => handleNavigateToMapWithStory(storyId)
+          }
+        ),
+        currentView === "studio" && /* @__PURE__ */ jsx9(
+          StudioView,
+          {
+            onSaveNewStory: handleSaveNewStory,
+            onNavigateToMap: handleNavigateToMapWithStory
+          }
+        ),
+        currentView === "analytics" && /* @__PURE__ */ jsx9(
+          AnalyticsView,
+          {
+            stories,
+            onSelectStoryForDetail: (story) => setDetailModalStory(story),
+            onNavigateToView: (view) => setCurrentView(view),
+            onFilterDistrict: (distId) => {
+              setSelectedDistrict(distId);
+              setCurrentView("map");
+            }
+          }
+        )
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx9(
+      AudioPlayerDrawer,
+      {
+        currentStory: playingStory,
+        isPlaying,
+        onTogglePlay: handleTogglePlay,
+        onClose: handleClosePlayer,
+        currentTime,
+        progress,
+        onSeek: handleSeekAudio,
+        volume,
+        onVolumeChange: handleVolumeChange,
+        playbackRate,
+        onChangePlaybackRate: handleChangePlaybackRate
+      }
+    ),
+    /* @__PURE__ */ jsx9(
+      StoryDetailModal,
+      {
+        story: detailModalStory,
+        isOpen: Boolean(detailModalStory),
+        onClose: () => setDetailModalStory(null),
+        isPlaying: isPlaying && playingStory?.id === detailModalStory?.id,
+        onTogglePlay: () => {
+          if (detailModalStory) {
+            if (isPlaying && playingStory?.id === detailModalStory.id) {
+              handlePauseAudio();
+            } else {
+              handlePlayAudio(detailModalStory);
+            }
+          }
+        },
+        onLocateOnMap: (storyId) => handleNavigateToMapWithStory(storyId)
+      }
+    )
+  ] });
+}
+
+// src/main.tsx
+import { jsx as jsx10 } from "react/jsx-runtime";
+createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsx10(App, {}));
+
+    </script>
+  </body>
+</html>
